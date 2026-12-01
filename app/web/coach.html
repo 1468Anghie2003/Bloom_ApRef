@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es" data-paleta="rosa" data-modo="claro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloom</title>
+<link rel="icon" href="/web/img/icono.png">
+<link rel="stylesheet" href="/web/css/base.css">
+<link rel="stylesheet" href="/web/css/app.css">
+<link rel="stylesheet" href="/web/css/demos.css">
+</head>
+<body>
+<div class="app">
+  <nav class="lateral" id="lateral">
+    <div class="marca firma">Bloom</div>
+    <div class="indicador" id="indicador"></div>
+    <button class="pestana" data-v="hoy" data-i="hoy">Hoy</button>
+    <button class="pestana" data-v="semana" data-i="semana">Mi semana</button>
+    <button class="pestana" data-v="estudio" data-i="estudio">Estudio</button>
+    <button class="pestana" data-v="finanzas" data-i="finanzas">Finanzas</button>
+    <button class="pestana" data-v="animo" data-i="animo">Ánimo</button>
+    <button class="pestana" data-v="progreso" data-i="progreso">Progreso</button>
+    <button class="pestana" data-v="lab" data-i="lab">Mi agente</button>
+    <button class="pestana" data-v="ajustes" data-i="ajustes">Ajustes</button>
+    <div class="abajo">
+      <button class="pestana" id="b-modo" data-i="luna">Modo oscuro</button>
+      <button class="pestana" id="b-bloquear" data-i="candado">Bloquear</button>
+      <button class="pestana" id="b-salir" data-i="salir">Salir</button>
+    </div>
+  </nav>
+
+  <main class="contenido">
+    <!-- HOY -->
+    <section class="vista" id="v-hoy">
+      <div class="cabecera">
+        <div><div class="acento" id="h-fecha"></div><h1 id="h-saludo">Hola</h1></div>
+        <div class="fila">
+          <span class="chip" id="h-exc-chip" style="display:none"></span><button class="btn sec peq" id="h-especial">Hoy es un día especial</button>
+        </div>
+      </div>
+      <div class="r4" style="margin-bottom:18px">
+        <div class="tarjeta alzar kpi fila" style="gap:18px">
+          <div class="anillo" id="anillo"></div>
+          <div><div class="etiqueta">Puntos de hoy</div><div class="mini suave" id="h-pts-txt"></div></div>
+        </div>
+        <div class="tarjeta alzar kpi">
+          <div class="etiqueta fila entre"><span>Agua</span><span id="h-litros"></span></div>
+          <div class="vasos" id="vasos" style="margin-top:12px"></div>
+          <div class="fila" style="margin-top:12px"><button class="btn peq" id="mas-agua">Un vaso</button><button class="btn sec peq" id="menos-agua">Quitar uno</button></div>
+        </div>
+        <div class="tarjeta alzar kpi">
+          <div class="etiqueta">Estudio</div>
+          <div class="numero" id="h-estudio">0</div><div class="mini suave" id="h-estudio-meta"></div>
+          <div class="graf bajo" id="g-estudio-hoy" style="height:70px"></div>
+        </div>
+        <div class="tarjeta alzar kpi">
+          <div class="etiqueta">Horario de hoy</div>
+          <div class="fila" style="margin-top:8px;gap:18px">
+            <div><div class="mini suave">Despertar</div><div class="numero" style="font-size:1.6rem" id="h-desp"></div></div>
+            <div><div class="mini suave">Dormir</div><div class="numero" style="font-size:1.6rem" id="h-dorm"></div></div>
+          </div>
+          <div class="mini suave" id="h-ahora" style="margin-top:10px"></div>
+        </div>
+      </div>
+      <div class="r-hoy">
+        <div class="tarjeta">
+          <div class="fila entre"><h3>Mi lista de hoy</h3><button class="btn sec peq" id="nuevo-habito">Agregar casilla</button></div>
+          <p class="mini suave" style="margin-top:-4px">Las casillas con borde punteado las organizó tu agente. Pasa el mouse para quitar una actividad solo hoy o para siempre.</p>
+          <div class="lista-checks" id="checks"></div>
+        </div>
+        <div class="col">
+          <div class="tarjeta" style="display:flex;gap:16px;align-items:center">
+            <div id="masc-personal" style="width:190px;flex-shrink:0"></div>
+            <div><div class="etiqueta">Lo que sigue</div><div id="h-siguiente" style="margin-top:6px"></div>
+              <div class="mini suave" style="margin-top:12px" id="h-coach"></div></div>
+          </div>
+          <div class="tarjeta"><h3>Mi semana en puntos</h3><div class="graf" id="g-semana-pts" style="height:220px"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEMANA -->
+    <section class="vista" id="v-semana">
+      <div class="cabecera">
+        <div><div class="acento">Organizada por tu agente planificador</div><h1>Mi semana</h1></div>
+        <div class="fila">
+          <button class="btn sec peq" id="sem-ant">Anterior</button><button class="btn sec peq" id="sem-sig">Siguiente</button>
+          <span class="fila mini" style="gap:8px">Pasantía <span class="interruptor" id="t-pasantia"></span></span>
+          <button class="btn sec peq" id="b-examen">Examen</button><button class="btn peq" id="b-evento">Evento</button><button class="btn fant peq" id="b-reorg">Reorganizar</button>
+        </div>
+      </div>
+      <div class="tarjeta"><div class="leyenda" id="leyenda"></div><div class="semana" id="semana" style="margin-top:12px"></div></div>
+      <div class="r3" style="margin-top:18px">
+        <div class="tarjeta"><h3>Horas por categoría</h3><div class="graf" id="g-cat"></div></div>
+        <div class="tarjeta"><h3>Carga por día</h3><div class="graf" id="g-carga"></div></div>
+        <div class="tarjeta"><h3>Cambios guardados</h3><div id="cambios" class="mini"></div></div>
+      </div>
+      <div class="tarjeta" style="margin-top:18px"><div class="fila entre"><div><h3 style="margin:0">Mis actividades fijas</h3><p class="mini suave" style="margin:4px 0 0">Clases, pasantía, trabajo, inglés, iglesia o lo que sea. Cada una con fechas: si la pasantía termina, la terminas aquí y si empieza otra, la agregas. Nada se pierde.</p></div>
+        <button class="btn peq" id="act-nueva">Nueva actividad</button></div><div id="actividades" style="margin-top:10px"></div></div>
+      <div class="tarjeta" style="margin-top:18px"><div class="fila entre"><div><h3 style="margin:0">Días especiales</h3><p class="mini suave" style="margin:4px 0 0">Días sin metas por viaje, enfermedad, iglesia todo el día o cualquier causa. Pueden ser una vez o repetirse.</p></div>
+        <button class="btn sec peq" id="exc-nueva">Nuevo día especial</button></div><div id="excepciones" style="margin-top:10px"></div></div>
+    </section>
+
+    <!-- ESTUDIO -->
+    <section class="vista" id="v-estudio">
+      <div class="cabecera">
+        <div><div class="acento" id="e-mencion"></div><h1>Área académica</h1></div>
+        <div id="masc-acad" style="width:150px;margin-bottom:-30px"></div>
+      </div>
+      <div class="r4" style="margin-bottom:18px" id="e-kpis"></div>
+      <div class="tarjeta">
+        <div class="fila entre"><h3>Mapa de prerrequisitos</h3>
+          <div class="fila"><span class="mini suave">Haz clic en una materia disponible o bloqueada para simular que la apruebas</span><span class="chip on" id="suponer">Suponer que apruebo lo que curso</span><button class="btn fant peq" id="limpiar-sim">Limpiar simulación</button>
+          <label class="btn sec peq" style="margin:0">Subir record PDF<input type="file" id="up-record" accept=".pdf" hidden></label></div></div>
+        <div class="leyenda" style="margin-top:6px"><span><i style="background:#7FA88B"></i>Aprobada</span><span><i style="background:var(--oro)"></i>Cursando</span>
+          <span><i style="background:#8B76BE"></i>Simulada</span><span><i style="border:2px solid var(--pri2)"></i>Disponible</span><span><i style="background:var(--borde)"></i>Bloqueada</span>
+          <span><i style="background:var(--pri);border-radius:50%"></i>Recomendada</span></div>
+        <div class="malla" id="malla"></div><div id="electivas"></div>
+      </div>
+      <div class="r2" style="margin-top:18px">
+        <div class="tarjeta"><h3>Recomendadas para el próximo semestre</h3><div id="recomendadas"></div></div>
+        <div class="tarjeta"><h3>Ruta más corta para terminar</h3><div class="graf" id="g-ruta"></div><div id="ruta-txt" class="mini suave"></div></div>
+      </div>
+      <div class="tarjeta" style="margin-top:18px">
+        <div class="fila entre"><h3>Armar mi horario</h3>
+          <div class="fila"><select id="oferta" style="width:auto"></select><label class="btn sec peq" style="margin:0">Subir horarios PDF<input type="file" id="up-oferta" accept=".pdf" hidden></label></div></div>
+        <div class="r2">
+          <div><div class="etiqueta">1. Materias que quiero tomar</div><div id="lista-materias" style="max-height:300px;overflow:auto;margin-top:8px"></div></div>
+          <div><div class="etiqueta">2. Docente preferido, solo materias con más de un paralelo</div><div id="docentes" style="max-height:300px;overflow:auto;margin-top:8px"></div></div>
+        </div>
+        <p class="mini suave" style="margin-top:10px">Si no marcas ninguna, Bloom usa las recomendadas por el mapa de prerrequisitos que estén en esta oferta. El inglés virtual no cuenta como choque. La pasantía y el trabajo sí restan puntos.</p>
+        <div class="fila" style="margin-top:8px"><button class="btn" id="combinar">Buscar combinaciones</button><span class="mini suave" id="comb-info"></span></div>
+        <div id="comb-validacion" style="margin-top:12px"></div>
+        <div class="fila" id="comb-tabs" style="margin-top:14px;gap:8px"></div>
+        <div id="comb-detalle" style="margin-top:14px"></div>
+        <div id="planb" style="margin-top:16px"></div>
+      </div>
+      <div class="tarjeta" style="margin-top:18px">
+        <h3>Alarma del sorteo</h3>
+        <p class="mini suave">Tu turno se conoce un día antes. Registra la fecha y la hora y la app sonará 15 minutos antes y en el momento, aunque la página esté cerrada.</p>
+        <div class="fila"><input type="date" id="s-fecha" style="width:auto"><input type="time" id="s-hora" style="width:auto"><input id="s-titulo" placeholder="Sorteo de inscripción" style="width:240px">
+          <button class="btn" id="s-guardar">Guardar alarma</button></div>
+        <div id="alarmas" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- FINANZAS -->
+    <section class="vista" id="v-finanzas">
+      <div class="cabecera"><div><div class="acento">En bolivianos</div><h1>Finanzas</h1></div><input type="month" id="f-mes" style="width:auto"></div>
+      <div id="f-alertas" class="col" style="margin-bottom:14px"></div>
+      <div class="r4" id="f-kpis" style="margin-bottom:18px"></div>
+      <div class="r-hoy">
+        <div class="col">
+          <div class="r2"><div class="tarjeta"><h3>Gastos por categoría</h3><div class="graf" id="g-fcat"></div></div>
+            <div class="tarjeta"><h3>Ingresos por fuente</h3><div class="graf" id="g-ffuente"></div></div></div>
+          <div class="tarjeta"><h3>Gasto diario del mes</h3><div class="graf" id="g-fdia"></div></div>
+          <div class="tarjeta"><h3>Historial mensual</h3><div class="graf" id="g-fhist"></div></div>
+        </div>
+        <div class="col">
+          <div class="tarjeta">
+            <h3>Nuevo movimiento</h3>
+            <div class="fila"><span class="chip on" data-ft="gasto">Gasto</span><span class="chip" data-ft="ingreso">Ingreso</span></div>
+            <div class="dos"><div><label>Monto Bs</label><input id="f-monto" type="number" min="0" step="0.5"></div><div><label>Fecha</label><input id="f-fecha" type="date"></div></div>
+            <label>Categoría</label><select id="f-cat"></select>
+            <label>Nota</label><input id="f-nota" placeholder="Opcional">
+            <button class="btn grande" id="f-guardar">Guardar</button>
+            <p class="mini suave">Bloom nunca guarda números de cuenta ni de tarjeta.</p>
+          </div>
+          <div class="tarjeta"><h3>Límites de alerta</h3>
+            <div class="dos"><div><label>Semanal Bs</label><input id="f-us" type="number"></div><div><label>Mensual Bs</label><input id="f-um" type="number"></div></div>
+            <label>Fuentes de ingreso</label><input id="f-fuentes" placeholder="Pasantía, Trabajo, ...">
+            <button class="btn sec" style="margin-top:12px" id="f-cfg">Guardar límites</button></div>
+          <div class="tarjeta"><h3>Movimientos</h3><div id="f-movs" style="max-height:380px;overflow:auto"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIMO -->
+    <section class="vista" id="v-animo">
+      <div class="cabecera"><div><div class="acento">Asistente emocional con procesamiento de lenguaje natural</div><h1>¿Cómo te sientes?</h1></div><div id="masc-animo" style="width:150px;margin-bottom:-30px"></div></div>
+      <div class="r-hoy">
+        <div class="tarjeta">
+          <div class="chat" id="chat"></div>
+          <div class="fila" style="margin-top:14px;flex-wrap:nowrap"><input id="a-texto" placeholder="Cuéntame cómo va tu día"><button class="btn" id="a-enviar">Enviar</button></div>
+          <div class="fila" style="margin-top:10px" id="a-rapidas"></div>
+        </div>
+        <div class="col">
+          <div class="tarjeta" style="text-align:center"><img id="a-emoji" class="emoji-grande" src="/web/emojis/feliz.png" alt="">
+            <div class="etiqueta" style="margin-top:8px">Sentimiento del último mensaje</div>
+            <div class="termometro" style="margin:16px 10px 6px"><i id="a-termo" style="left:50%"></i></div>
+            <div class="fila entre mini suave"><span>Negativo</span><span>Neutral</span><span>Positivo</span></div>
+            <div id="a-detecta" class="a-detecta"></div></div>
+          <div class="tarjeta"><h3>Mi ánimo en el tiempo</h3><div class="graf" id="g-animo"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESO -->
+    <section class="vista" id="v-progreso">
+      <div class="cabecera"><div><div class="acento">Minería de tu historial</div><h1>Progreso</h1></div>
+        <div class="fila"><span class="chip" data-pd="14">14 días</span><span class="chip on" data-pd="30">30 días</span><span class="chip" data-pd="90">90 días</span></div></div>
+      <div class="r4" id="p-kpis" style="margin-bottom:18px"></div>
+      <div class="tarjeta"><h3>Puntos por día y pronóstico de la próxima semana</h3><p class="mini suave" style="margin-top:-6px">Los días atípicos los marca Isolation Forest desde los 14 días de registro. El pronóstico usa suavizado de Holt.</p><div class="graf alto" id="g-puntos"></div></div>
+      <div class="r2" style="margin-top:18px">
+        <div class="tarjeta"><h3>Calendario de constancia</h3><div class="graf" id="g-cal" style="height:220px"></div></div>
+        <div class="tarjeta"><h3>Equilibrio de hábitos</h3><div class="graf" id="g-radar" style="height:260px"></div></div>
+        <div class="tarjeta"><h3>Agua y estudio</h3><div class="graf" id="g-agua-est"></div></div>
+        <div class="tarjeta"><h3>Áreas para mejorar</h3><div id="p-rec"></div></div>
+        <div class="tarjeta"><h3>Emociones del último mes</h3><p class="mini suave">Lo que detecta el asistente en tus mensajes.</p><div class="graf" id="g-emo"></div></div>
+        <div class="tarjeta"><div class="fila entre"><h3>Días anteriores</h3><button class="btn sec peq" id="p-registrar">Registrar un día</button></div>
+          <p class="mini suave">Si un día no usaste la app, cuéntale qué hiciste para que el historial sea real.</p><div id="p-dias" style="max-height:260px;overflow:auto"></div></div>
+      </div>
+    </section>
+
+    <!-- LAB -->
+    <section class="vista" id="v-lab">
+      <div class="cabecera"><div><div class="acento">Aprendizaje por refuerzo en uso</div><h1>Mi agente</h1></div><button class="btn" id="l-probar">Enviar un aviso ahora</button></div>
+      <div class="r3">
+        <div class="tarjeta"><h3>Estado que ve el agente</h3><div id="l-estado"></div></div>
+        <div class="tarjeta"><h3>Valor Q en la próxima decisión</h3><div class="graf" id="g-q"></div><div class="mini suave" id="l-dec"></div></div>
+        <div class="tarjeta"><h3>Tono que prefiere contigo</h3><div class="graf" id="g-tonos"></div><div class="mini suave">Bandido de Thompson: cada respuesta tuya mueve estas curvas.</div></div>
+      </div>
+      <div class="r2" style="margin-top:18px">
+        <div class="tarjeta"><h3>Respuestas a los avisos</h3><div class="graf" id="g-resp"></div></div>
+        <div class="tarjeta"><h3>Últimos avisos</h3><div id="l-avisos" style="max-height:300px;overflow:auto"></div></div>
+      </div>
+      <div class="tarjeta" style="margin-top:18px"><div class="fila entre"><h3>Cómo llegarían los avisos ahora</h3><span class="chip on" id="l-modo"></span></div><p class="mini" id="l-modo-txt"></p></div>
+      <div class="tarjeta" style="margin-top:18px"><h3>Su plan para hoy, hora por hora</h3><p class="mini suave">Lo que elegiría tu agente en cada hora si tu día siguiera como está ahora. Las horas grises están ocupadas y ahí calla por regla.</p><div id="l-dia" class="l-dia"></div></div>
+      <div class="r2" style="margin-top:18px">
+        <div class="tarjeta"><h3>¿Qué haría si...?</h3><p class="mini suave">Mueve el estado y mira cómo cambian los valores Q. Así se lee una tabla Q sin esperar a que pase el día.</p>
+          <div class="sim">
+            <div class="fila" id="s-dia-q" style="gap:6px"></div>
+            <label>Hora <b id="sv-hora"></b><input type="range" id="s-hora-q" min="6" max="22" value="7"></label>
+            <label>Vasos de agua <b id="sv-agua"></b><input type="range" id="s-agua-q" min="0" max="8" value="3"></label>
+            <label>Bloques de estudio hechos <b id="sv-est"></b><input type="range" id="s-est-q" min="0" max="3" value="0"></label>
+            <label>Tareas pendientes <b id="sv-tar"></b><input type="range" id="s-tar-q" min="0" max="4" value="1"></label>
+            <label>Avisos ya enviados hoy <b id="sv-av"></b><input type="range" id="s-av-q" min="0" max="6" value="1"></label>
+            <label>Ánimo <b id="sv-an"></b><input type="range" id="s-an-q" min="0" max="2" step="0.1" value="1"></label>
+            <div class="fila"><span class="chip" id="s-ex-q">Examen mañana</span><span class="chip" id="s-oc-q">Hora ocupada</span></div>
+          </div></div>
+        <div class="tarjeta"><h3>Decisión en ese estado</h3><div class="graf" id="g-sim"></div><p class="mini" id="sim-txt"></p></div>
+      </div>
+      <div class="r2" style="margin-top:18px">
+        <div class="tarjeta"><h3>Cómo respondes según la hora</h3><p class="mini suave">Cada respuesta tuya es una lección para la tabla Q. Lleva <b id="l-aprendidas">0</b> respuestas aprendidas.</p><div class="graf" id="g-hora-resp"></div></div>
+        <div class="tarjeta"><h3>Cómo aprende de ti</h3><div class="formula mini">Q(s,a) ← Q(s,a) + α [ r + γ · max Q(s′,a′) − Q(s,a) ]</div>
+          <ul class="mini" style="line-height:1.8"><li>Listo: r = +1 y sube el valor de avisar así a esa hora.</li><li>Más tarde: r = −1 y el tono pierde puntos en el bandido.</li><li>Sin respuesta en 45 minutos: r = −0.3.</li><li>Con probabilidad ε prueba otra acción para seguir aprendiendo. Lo ajustas en Ajustes.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section class="vista" id="v-ajustes">
+      <div class="cabecera"><div><div class="acento">Tu app, a tu manera</div><h1>Ajustes</h1></div></div>
+      <div class="r2">
+        <div class="tarjeta"><h3>Apariencia</h3>
+          <label>Paleta</label><div class="muestras" id="muestras"></div>
+          <div class="fila entre" style="margin-top:16px"><span>Modo oscuro</span><span class="interruptor" id="t-oscuro"></span></div>
+          <label>Tamaño del texto</label><input type="range" id="tamano" min="0.85" max="1.2" step="0.05">
+        </div>
+        <div class="tarjeta"><h3>Seguridad</h3>
+          <label>Bloquear la pantalla tras minutos sin uso</label><input type="number" id="bloqueo-min" min="1" max="120">
+          <label>Contraseña actual</label><input type="password" id="c-actual"><label>Nueva contraseña</label><input type="password" id="c-nueva">
+          <button class="btn sec" style="margin-top:12px" id="c-guardar">Cambiar contraseña</button><div class="error" id="c-error"></div>
+        </div>
+        <div class="tarjeta"><h3>Rutina y metas</h3>
+          <div class="dos"><div><label>Despertar entre semana</label><input type="time" id="aj-desp"></div><div><label>Despertar fin de semana</label><input type="time" id="aj-despf"></div></div>
+          <div class="dos"><div><label>Dormir</label><input type="time" id="aj-dorm"></div><div><label>Vasos de agua</label><input type="number" id="aj-agua"></div></div>
+          <div class="dos"><div><label>Minutos de estudio al día</label><input type="number" id="aj-est" step="30"></div><div><label>Máximo de avisos al día</label><input type="number" id="aj-max"></div></div>
+          <button class="btn" style="margin-top:12px" id="aj-guardar">Guardar y reorganizar</button>
+        </div>
+        <div class="tarjeta"><h3>Avisos y perfil</h3>
+          <div class="fila entre"><span>Avisos del coach</span><span class="interruptor" id="t-avisos"></span></div>
+          <div class="fila entre" style="margin-top:10px"><span>Alarma de la mañana</span><span class="interruptor" id="t-alarma"></span></div>
+          <label>Nombre</label><input id="aj-nombre"><label>Mención</label><select id="aj-mencion"></select>
+          <div class="dos"><div><label>Mascota personal</label><input id="aj-m1"></div><div><label>Mascota académica</label><input id="aj-m2"></div></div>
+          <button class="btn sec" style="margin-top:12px" id="aj-perfil">Guardar perfil</button>
+          <p class="mini suave">Para sonidos propios coloca los mp3 en la carpeta audios, revisa el archivo LEEME de esa carpeta.</p>
+        </div>
+        <div class="tarjeta"><h3>Cuándo y cómo llegan los avisos</h3>
+          <div class="fila entre"><span>No molestar mientras duermo</span><span class="interruptor" data-aj="no_molestar_dormida"></span></div>
+          <div class="fila entre" style="margin-top:10px"><span>Sin sonido en horas de clase</span><span class="interruptor" data-aj="silencio_en_clases"></span></div>
+          <div class="fila entre" style="margin-top:10px"><span>Sonido en los avisos</span><span class="interruptor" data-aj="sonido_avisos"></span></div>
+          <div class="dos"><div><label>Aviso de dormir, minutos antes</label><input type="number" id="aj-avd" min="5" max="120" step="5"></div>
+            <div><label>Tono de los avisos</label><select id="aj-tono"><option value="">Que lo aprenda el agente</option><option value="suave">Siempre suave</option><option value="animado">Siempre animado</option><option value="firme">Siempre firme</option></select></div></div>
+          <label>Exploración del agente ε: <b id="aj-eps-v"></b></label><input type="range" id="aj-eps" min="0" max="0.3" step="0.01">
+          <p class="mini suave">Con ε más alto prueba más cosas nuevas contigo. Con 0 siempre hace lo que ya sabe que funciona.</p>
+          <button class="btn sec" style="margin-top:8px" id="aj-avisos-g">Guardar</button>
+        </div>
+        <div class="tarjeta"><h3>Hábitos de la semana</h3>
+          <label>Días de gym</label><div class="fila" id="aj-gym"></div>
+          <div class="dos"><div><label>Bloques de estudio por día</label><input type="number" id="aj-estv" min="1" max="8"></div><div><label>Ducha cada cuántos días</label><input type="number" id="aj-ducha" min="1" max="3"></div></div>
+          <label>Mascota del área de ánimo</label><input id="aj-m3" placeholder="Annia">
+          <div class="fila entre" style="margin-top:10px"><span>Animaciones y burbujas</span><span class="interruptor" data-aj="animaciones"></span></div>
+          <button class="btn sec" style="margin-top:12px" id="aj-habitos-g">Guardar y reorganizar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="modal"><div class="tarjeta" id="modal-c"></div></div>
+<div id="bloqueo"><div class="tarjeta">
+  <div class="marca firma" style="font-size:4rem">Bloom</div>
+  <p class="suave">Pantalla bloqueada por inactividad</p>
+  <input type="password" id="b-clave" placeholder="Contraseña"><div class="error" id="b-error"></div>
+  <button class="btn grande" id="b-entrar">Desbloquear</button>
+</div></div>
+
+<script src="/web/vendor/gsap.min.js"></script>
+<script src="/web/vendor/echarts.min.js"></script>
+<script src="/web/js/comun.js"></script>
+<script src="/web/js/mascotas.js"></script>
+<script src="/web/js/demos.js"></script>
+<script src="/web/js/coach.js"></script>
+<script src="/web/js/coach2.js"></script>
+</body>
+</html>

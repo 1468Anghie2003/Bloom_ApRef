@@ -1,0 +1,113 @@
+﻿escenario,dia,dia_nombre,ini,fin,titulo,tipo,categoria,negociable,horas
+con_pasantia,0,lunes,05:30,06:00,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+con_pasantia,0,lunes,06:00,06:30,"Aseo, desayuno y almuerzo",rutina,cuidado,True,0.5
+con_pasantia,0,lunes,07:00,08:00,Transporte a la U,micro,transporte,True,1.0
+con_pasantia,0,lunes,08:00,12:00,Clases en la U,ocupado,universidad,False,4.0
+con_pasantia,0,lunes,12:00,13:00,Pasantia,ocupado,pasantia,True,1.0
+con_pasantia,0,lunes,13:00,13:30,Almuerzo,micro,comida,True,0.5
+con_pasantia,0,lunes,13:30,16:00,Pasantia,ocupado,pasantia,True,2.5
+con_pasantia,0,lunes,16:00,20:00,Trabajo,ocupado,trabajo,True,4.0
+con_pasantia,0,lunes,19:00,21:00,"Ingles virtual, escuchando desde el trabajo y el camino",paralelo,ingles,False,2.0
+con_pasantia,0,lunes,20:00,21:00,Regreso a casa,micro,transporte,True,1.0
+con_pasantia,0,lunes,21:00,21:20,Cachorros: comida noche,rutina,cachorros,True,0.3333333333333333
+con_pasantia,1,martes,05:30,06:00,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+con_pasantia,1,martes,06:00,06:30,"Aseo, desayuno y almuerzo",rutina,cuidado,True,0.5
+con_pasantia,1,martes,07:00,08:00,Transporte a la U,micro,transporte,True,1.0
+con_pasantia,1,martes,08:00,12:00,Clases en la U,ocupado,universidad,False,4.0
+con_pasantia,1,martes,12:00,13:00,Pasantia,ocupado,pasantia,True,1.0
+con_pasantia,1,martes,13:00,13:30,Almuerzo,micro,comida,True,0.5
+con_pasantia,1,martes,13:30,16:00,Pasantia,ocupado,pasantia,True,2.5
+con_pasantia,1,martes,16:00,20:00,Trabajo,ocupado,trabajo,True,4.0
+con_pasantia,1,martes,20:00,20:15,Salida del trabajo,micro,transporte,True,0.25
+con_pasantia,1,martes,22:00,22:15,Cachorros: comida noche,rutina,cachorros,True,0.25
+con_pasantia,2,miercoles,05:30,06:00,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+con_pasantia,2,miercoles,06:00,06:30,"Aseo, desayuno y almuerzo",rutina,cuidado,True,0.5
+con_pasantia,2,miercoles,07:00,08:00,Transporte a la U,micro,transporte,True,1.0
+con_pasantia,2,miercoles,08:00,12:00,Clases en la U,ocupado,universidad,False,4.0
+con_pasantia,2,miercoles,12:00,13:00,Pasantia,ocupado,pasantia,True,1.0
+con_pasantia,2,miercoles,13:00,13:30,Almuerzo,micro,comida,True,0.5
+con_pasantia,2,miercoles,13:30,16:00,Pasantia,ocupado,pasantia,True,2.5
+con_pasantia,2,miercoles,16:00,20:00,Trabajo,ocupado,trabajo,True,4.0
+con_pasantia,2,miercoles,19:00,21:00,"Ingles virtual, escuchando desde el trabajo y el camino",paralelo,ingles,False,2.0
+con_pasantia,2,miercoles,20:00,21:00,Regreso a casa,micro,transporte,True,1.0
+con_pasantia,2,miercoles,21:00,21:20,Cachorros: comida noche,rutina,cachorros,True,0.3333333333333333
+con_pasantia,3,jueves,05:30,06:00,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+con_pasantia,3,jueves,06:00,06:30,"Aseo, desayuno y almuerzo",rutina,cuidado,True,0.5
+con_pasantia,3,jueves,07:00,08:00,Transporte a la U,micro,transporte,True,1.0
+con_pasantia,3,jueves,08:00,12:00,Clases en la U,ocupado,universidad,False,4.0
+con_pasantia,3,jueves,12:00,13:00,Pasantia,ocupado,pasantia,True,1.0
+con_pasantia,3,jueves,13:00,13:30,Almuerzo,micro,comida,True,0.5
+con_pasantia,3,jueves,13:30,16:00,Pasantia,ocupado,pasantia,True,2.5
+con_pasantia,3,jueves,16:00,20:00,Trabajo,ocupado,trabajo,True,4.0
+con_pasantia,3,jueves,20:00,20:15,Salida del trabajo,micro,transporte,True,0.25
+con_pasantia,3,jueves,22:00,22:15,Cachorros: comida noche,rutina,cachorros,True,0.25
+con_pasantia,4,viernes,05:30,06:00,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+con_pasantia,4,viernes,06:00,06:30,"Aseo, desayuno y almuerzo",rutina,cuidado,True,0.5
+con_pasantia,4,viernes,08:00,09:00,Transporte a la pasantia,micro,transporte,True,1.0
+con_pasantia,4,viernes,09:00,13:00,Pasantia,ocupado,pasantia,True,4.0
+con_pasantia,4,viernes,13:00,13:30,Almuerzo,micro,comida,True,0.5
+con_pasantia,4,viernes,13:30,15:00,Pasantia,ocupado,pasantia,True,1.5
+con_pasantia,4,viernes,15:00,19:00,Trabajo,ocupado,trabajo,True,4.0
+con_pasantia,4,viernes,19:00,20:00,Regreso escuchando ingles,micro,transporte,True,1.0
+con_pasantia,4,viernes,19:00,21:00,Ingles virtual,paralelo,ingles,False,2.0
+con_pasantia,4,viernes,20:00,21:00,Ingles virtual en casa,ocupado,ingles,False,1.0
+con_pasantia,4,viernes,21:00,21:20,Cachorros: comida noche,rutina,cachorros,True,0.3333333333333333
+con_pasantia,5,sabado,06:00,06:30,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+con_pasantia,5,sabado,06:30,07:00,Aseo y desayuno,rutina,cuidado,True,0.5
+con_pasantia,5,sabado,21:00,21:20,Cachorros: comida noche,rutina,cachorros,True,0.3333333333333333
+con_pasantia,6,domingo,06:00,06:30,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+con_pasantia,6,domingo,06:30,07:00,Aseo y desayuno,rutina,cuidado,True,0.5
+con_pasantia,6,domingo,07:00,12:00,"Iglesia, ida y vuelta",ocupado,iglesia,True,5.0
+con_pasantia,6,domingo,12:00,13:00,Almuerzo,micro,comida,True,1.0
+con_pasantia,6,domingo,21:00,21:20,Cachorros: comida noche,rutina,cachorros,True,0.3333333333333333
+sin_pasantia,0,lunes,05:30,06:00,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+sin_pasantia,0,lunes,06:00,06:30,"Aseo, desayuno y almuerzo",rutina,cuidado,True,0.5
+sin_pasantia,0,lunes,07:00,08:00,Transporte a la U,micro,transporte,True,1.0
+sin_pasantia,0,lunes,08:00,12:00,Clases en la U,ocupado,universidad,False,4.0
+sin_pasantia,0,lunes,13:00,13:30,Almuerzo,micro,comida,True,0.5
+sin_pasantia,0,lunes,16:00,20:00,Trabajo,ocupado,trabajo,True,4.0
+sin_pasantia,0,lunes,19:00,21:00,"Ingles virtual, escuchando desde el trabajo y el camino",paralelo,ingles,False,2.0
+sin_pasantia,0,lunes,20:00,21:00,Regreso a casa,micro,transporte,True,1.0
+sin_pasantia,0,lunes,21:00,21:20,Cachorros: comida noche,rutina,cachorros,True,0.3333333333333333
+sin_pasantia,1,martes,05:30,06:00,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+sin_pasantia,1,martes,06:00,06:30,"Aseo, desayuno y almuerzo",rutina,cuidado,True,0.5
+sin_pasantia,1,martes,07:00,08:00,Transporte a la U,micro,transporte,True,1.0
+sin_pasantia,1,martes,08:00,12:00,Clases en la U,ocupado,universidad,False,4.0
+sin_pasantia,1,martes,13:00,13:30,Almuerzo,micro,comida,True,0.5
+sin_pasantia,1,martes,16:00,20:00,Trabajo,ocupado,trabajo,True,4.0
+sin_pasantia,1,martes,20:00,20:15,Salida del trabajo,micro,transporte,True,0.25
+sin_pasantia,1,martes,22:00,22:15,Cachorros: comida noche,rutina,cachorros,True,0.25
+sin_pasantia,2,miercoles,05:30,06:00,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+sin_pasantia,2,miercoles,06:00,06:30,"Aseo, desayuno y almuerzo",rutina,cuidado,True,0.5
+sin_pasantia,2,miercoles,07:00,08:00,Transporte a la U,micro,transporte,True,1.0
+sin_pasantia,2,miercoles,08:00,12:00,Clases en la U,ocupado,universidad,False,4.0
+sin_pasantia,2,miercoles,13:00,13:30,Almuerzo,micro,comida,True,0.5
+sin_pasantia,2,miercoles,16:00,20:00,Trabajo,ocupado,trabajo,True,4.0
+sin_pasantia,2,miercoles,19:00,21:00,"Ingles virtual, escuchando desde el trabajo y el camino",paralelo,ingles,False,2.0
+sin_pasantia,2,miercoles,20:00,21:00,Regreso a casa,micro,transporte,True,1.0
+sin_pasantia,2,miercoles,21:00,21:20,Cachorros: comida noche,rutina,cachorros,True,0.3333333333333333
+sin_pasantia,3,jueves,05:30,06:00,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+sin_pasantia,3,jueves,06:00,06:30,"Aseo, desayuno y almuerzo",rutina,cuidado,True,0.5
+sin_pasantia,3,jueves,07:00,08:00,Transporte a la U,micro,transporte,True,1.0
+sin_pasantia,3,jueves,08:00,12:00,Clases en la U,ocupado,universidad,False,4.0
+sin_pasantia,3,jueves,13:00,13:30,Almuerzo,micro,comida,True,0.5
+sin_pasantia,3,jueves,16:00,20:00,Trabajo,ocupado,trabajo,True,4.0
+sin_pasantia,3,jueves,20:00,20:15,Salida del trabajo,micro,transporte,True,0.25
+sin_pasantia,3,jueves,22:00,22:15,Cachorros: comida noche,rutina,cachorros,True,0.25
+sin_pasantia,4,viernes,05:30,06:00,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+sin_pasantia,4,viernes,06:00,06:30,"Aseo, desayuno y almuerzo",rutina,cuidado,True,0.5
+sin_pasantia,4,viernes,07:30,08:30,Transporte al trabajo,micro,transporte,True,1.0
+sin_pasantia,4,viernes,08:30,13:00,Trabajo jornada completa,ocupado,trabajo,True,4.5
+sin_pasantia,4,viernes,13:00,13:30,Almuerzo,micro,comida,True,0.5
+sin_pasantia,4,viernes,13:30,17:00,Trabajo jornada completa,ocupado,trabajo,True,3.5
+sin_pasantia,4,viernes,17:00,18:00,Regreso a casa,micro,transporte,True,1.0
+sin_pasantia,4,viernes,19:00,21:00,Ingles virtual,ocupado,ingles,False,2.0
+sin_pasantia,4,viernes,21:00,21:20,Cachorros: comida noche,rutina,cachorros,True,0.3333333333333333
+sin_pasantia,5,sabado,06:00,06:30,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+sin_pasantia,5,sabado,06:30,07:00,Aseo y desayuno,rutina,cuidado,True,0.5
+sin_pasantia,5,sabado,21:00,21:20,Cachorros: comida noche,rutina,cachorros,True,0.3333333333333333
+sin_pasantia,6,domingo,06:00,06:30,Cachorros: comida y limpieza,rutina,cachorros,True,0.5
+sin_pasantia,6,domingo,06:30,07:00,Aseo y desayuno,rutina,cuidado,True,0.5
+sin_pasantia,6,domingo,07:00,12:00,"Iglesia, ida y vuelta",ocupado,iglesia,True,5.0
+sin_pasantia,6,domingo,12:00,13:00,Almuerzo,micro,comida,True,1.0
+sin_pasantia,6,domingo,21:00,21:20,Cachorros: comida noche,rutina,cachorros,True,0.3333333333333333

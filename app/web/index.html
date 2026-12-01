@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es" data-paleta="rosa" data-modo="claro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloom</title>
+<link rel="icon" href="/web/img/icono.png">
+<link rel="stylesheet" href="/web/css/base.css">
+<link rel="stylesheet" href="/web/css/app.css">
+</head>
+<body class="pag-inicio">
+<main class="inicio">
+  <section class="lado-marca">
+    <div class="marca firma">Bloom</div>
+    <p class="lema acento">Tu semana, organizada por un agente que aprende contigo.</p>
+    <div class="duo">
+      <div id="mascota1" class="mascota-inicio"></div>
+      <div id="mascota2" class="mascota-inicio"></div>
+    </div>
+  </section>
+
+  <section class="lado-acceso">
+    <div class="tarjeta acceso alzar" id="panel-login">
+      <div class="etiqueta">Bienvenida</div>
+      <h1 id="saludo">Hola de nuevo</h1>
+      <p class="suave" id="fecha-hoy"></p>
+      <div id="usuarios" class="usuarios"></div>
+      <form id="form-login" autocomplete="off">
+        <label for="clave">Contraseña</label>
+        <div class="campo-clave"><input id="clave" type="password" inputmode="numeric" placeholder="Tu contraseña" autofocus>
+          <button type="button" class="ver" id="ver" aria-label="Mostrar contraseña">ver</button></div>
+        <div class="error" id="error"></div>
+        <button class="btn grande" type="submit">Entrar</button>
+      </form>
+      <div class="fila entre pie-acceso">
+        <button class="btn fant peq" id="nuevo-perfil">Crear perfil nuevo</button>
+        <div class="fila"><button class="btn fant peq" id="modo" aria-label="Cambiar modo"></button></div>
+      </div>
+    </div>
+
+    <div class="tarjeta acceso alzar oculto" id="panel-registro">
+      <div class="etiqueta">Primera vez</div>
+      <h2>Crea tu perfil</h2>
+      <p class="suave mini">Todo se guarda solo en esta computadora. Puedes subir tu record académico después de entrar.</p>
+      <div class="dos">
+        <div><label>Nombre</label><input id="r-nombre" placeholder="Como quieres que te llame"></div>
+        <div><label>Usuario</label><input id="r-usuario" placeholder="sin espacios"></div>
+      </div>
+      <div class="dos">
+        <div><label>Contraseña</label><input id="r-clave" type="password" placeholder="mínimo 6 caracteres"></div>
+        <div><label>Repetir</label><input id="r-clave2" type="password"></div>
+      </div>
+      <label>Mención</label><select id="r-mencion"></select>
+      <label>Paleta</label><div class="fila" id="r-paletas"></div>
+      <div class="dos">
+        <div><label>Mascota personal</label><input id="r-m1" value="Canela"></div>
+        <div><label>Mascota académica</label><input id="r-m2" value="Nacho"></div>
+      </div>
+      <div class="error" id="r-error"></div>
+      <div class="fila entre" style="margin-top:14px"><button class="btn fant" id="volver">Volver</button><button class="btn" id="crear">Crear y entrar</button></div>
+    </div>
+
+    <button class="tarjeta boton-proceso alzar" id="ir-proceso">
+      <div>
+        <div class="etiqueta">Defensa del proyecto</div>
+        <div class="titulo-proceso">Proceso</div>
+        <div class="mini suave">Fases, entrenamiento en vivo, resultados y bitácora</div>
+      </div>
+      <span class="flecha"></span>
+    </button>
+  </section>
+</main>
+<script src="/web/vendor/gsap.min.js"></script>
+<script src="/web/js/comun.js"></script>
+<script src="/web/js/mascotas.js"></script>
+<script>
+B.efectos(); B.inclinar();
+const $ = s => document.querySelector(s);
+let elegido = null;
+const PALETAS = [["rosa", "Rosa perla"], ["lila", "Lila y marino"], ["cafe", "Beige y café"], ["marino", "Marino"], ["borgona", "Borgoña"]];
+$("#fecha-hoy").textContent = new Date().toLocaleDateString("es-BO", {weekday: "long", day: "numeric", month: "long"});
+$("#ir-proceso .flecha").innerHTML = B.ico("proceso", 30);
+const pintaModo = () => { $("#modo").innerHTML = B.ico(document.documentElement.dataset.modo === "oscuro" ? "sol" : "luna", 18); };
+pintaModo();
+$("#modo").onclick = () => { B.tema(null, document.documentElement.dataset.modo === "oscuro" ? "claro" : "oscuro"); pintaModo(); };
+document.querySelector("#form-login .btn").textContent = "Entrar";
+const m1 = B.mascota("#mascota1", "cocker", "Canela"), m2 = B.mascota("#mascota2", "caniche", "Nacho");
+setTimeout(() => m1.decir("Hola, te estabamos esperando."), 900);
+
+async function cargar() {
+  const r = await B.api("/api/inicio");
+  const cont = $("#usuarios"); cont.innerHTML = "";
+  if (!r.usuarios.length) { mostrarRegistro(); }
+  r.usuarios.forEach(u => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "usuario";
+    b.innerHTML = `<span class="inicial">${B.html(u.nombre[0] || "?")}</span><span>${B.html(u.nombre)}</span>`;
+    b.onclick = () => { elegido = u.id; document.querySelectorAll(".usuario").forEach(x => x.classList.toggle("on", x === b)); $("#saludo").textContent = `Hola, ${u.nombre}`; $("#clave").focus(); };
+    cont.appendChild(b);
+    if (u.id === r.activo || r.usuarios.length === 1) b.click();
+  });
+  if (!elegido && r.usuarios.length) cont.firstChild.click();
+  $("#r-mencion").innerHTML = r.menciones.map(m => `<option value="${m.id}">${B.html(m.nombre)}${m.verificada ? "" : " (plantilla)"}</option>`).join("");
+}
+let paleta = document.documentElement.dataset.paleta;
+$("#r-paletas").innerHTML = PALETAS.map(([k, n]) => `<span class="chip ${k === paleta ? "on" : ""}" data-p="${k}">${n}</span>`).join("");
+$("#r-paletas").onclick = e => { const c = e.target.closest(".chip"); if (!c) return; paleta = c.dataset.p; B.tema(paleta);
+  document.querySelectorAll("#r-paletas .chip").forEach(x => x.classList.toggle("on", x === c)); };
+const mostrarRegistro = () => { $("#panel-login").classList.add("oculto"); $("#panel-registro").classList.remove("oculto"); gsap.from("#panel-registro", {y: 30, opacity: 0, duration: .6}); };
+$("#nuevo-perfil").onclick = mostrarRegistro;
+$("#volver").onclick = () => { $("#panel-registro").classList.add("oculto"); $("#panel-login").classList.remove("oculto"); };
+$("#ver").onclick = () => { const i = $("#clave"); i.type = i.type === "password" ? "text" : "password"; };
+$("#form-login").onsubmit = async e => {
+  e.preventDefault();
+  const r = await B.api("/api/login", {method: "POST", body: {uid: elegido, clave: $("#clave").value}});
+  if (!r.ok) { $("#error").textContent = r.error; gsap.fromTo("#panel-login", {x: -10}, {x: 0, duration: .5, ease: "elastic.out(1,.3)"}); m1.decir("Mmm, esa no es."); return; }
+  sessionStorage.setItem("bloom_token", r.token);
+  m1.feliz(); m2.feliz();
+  gsap.to(".inicio", {opacity: 0, scale: .98, duration: .5, delay: .4, onComplete: () => location.href = "/coach"});
+};
+$("#crear").onclick = async () => {
+  if ($("#r-clave").value !== $("#r-clave2").value) { $("#r-error").textContent = "Las contraseñas no coinciden."; return; }
+  const r = await B.api("/api/registro", {method: "POST", body: {nombre: $("#r-nombre").value, usuario: $("#r-usuario").value, clave: $("#r-clave").value,
+    mencion: $("#r-mencion").value, paleta, modo: document.documentElement.dataset.modo,
+    mascota_personal: {nombre: $("#r-m1").value || "Canela", raza: "cocker"}, mascota_academica: {nombre: $("#r-m2").value || "Nacho", raza: "caniche"}}});
+  if (!r.ok) { $("#r-error").textContent = r.error; return; }
+  sessionStorage.setItem("bloom_token", r.token); location.href = "/coach#bienvenida";
+};
+$("#ir-proceso").onclick = () => { gsap.to(".inicio", {opacity: 0, y: -20, duration: .4, onComplete: () => location.href = "/proceso"}); };
+gsap.from(".lado-marca > *", {y: 30, opacity: 0, stagger: .12, duration: .9, ease: "power3.out"});
+gsap.from(".lado-acceso > *", {y: 40, opacity: 0, stagger: .12, duration: .9, delay: .2, ease: "power3.out"});
+cargar();
+</script>
+</body>
+</html>

@@ -1,0 +1,814 @@
+{
+ "version": 2,
+ "nombre_app": "Bloom",
+ "despertar": "05:30",
+ "despertar_finde": "06:00",
+ "dormir": "22:30",
+ "tolerancia_sueno_min": 30,
+ "agua_meta_vasos": 8,
+ "vaso_ml": 250,
+ "estudio_meta_min": 90,
+ "estudio_unidad_min": 30,
+ "max_avisos_dia": 6,
+ "con_pasantia": true,
+ "ducha": "dias_alternos",
+ "semana": {
+  "lunes": [
+   {
+    "id": "cachorros_am",
+    "ini": "05:30",
+    "fin": "06:00",
+    "act": "Cachorros: comida y limpieza",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   },
+   {
+    "id": "aseo",
+    "ini": "06:00",
+    "fin": "06:30",
+    "act": "Aseo, desayuno y almuerzo",
+    "tipo": "rutina",
+    "categoria": "cuidado",
+    "negociable": true
+   },
+   {
+    "id": "ida",
+    "ini": "07:00",
+    "fin": "08:00",
+    "act": "Transporte a la U",
+    "tipo": "micro",
+    "categoria": "transporte",
+    "negociable": true
+   },
+   {
+    "id": "clases",
+    "ini": "08:00",
+    "fin": "12:00",
+    "act": "Clases en la U",
+    "tipo": "ocupado",
+    "categoria": "universidad",
+    "negociable": false
+   },
+   {
+    "id": "pasantia_1",
+    "ini": "12:00",
+    "fin": "13:00",
+    "act": "Pasantia",
+    "tipo": "ocupado",
+    "categoria": "pasantia",
+    "negociable": true
+   },
+   {
+    "id": "almuerzo",
+    "ini": "13:00",
+    "fin": "13:30",
+    "act": "Almuerzo",
+    "tipo": "micro",
+    "categoria": "comida",
+    "negociable": true
+   },
+   {
+    "id": "pasantia_2",
+    "ini": "13:30",
+    "fin": "16:00",
+    "act": "Pasantia",
+    "tipo": "ocupado",
+    "categoria": "pasantia",
+    "negociable": true
+   },
+   {
+    "id": "trabajo",
+    "ini": "16:00",
+    "fin": "20:00",
+    "act": "Trabajo",
+    "tipo": "ocupado",
+    "categoria": "trabajo",
+    "negociable": true
+   },
+   {
+    "id": "ingles",
+    "ini": "19:00",
+    "fin": "21:00",
+    "act": "Ingles virtual, escuchando desde el trabajo y el camino",
+    "tipo": "paralelo",
+    "categoria": "ingles",
+    "negociable": false
+   },
+   {
+    "id": "vuelta",
+    "ini": "20:00",
+    "fin": "21:00",
+    "act": "Regreso a casa",
+    "tipo": "micro",
+    "categoria": "transporte",
+    "negociable": true
+   },
+   {
+    "id": "cachorros_pm",
+    "ini": "21:00",
+    "fin": "21:20",
+    "act": "Cachorros: comida noche",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   }
+  ],
+  "martes": [
+   {
+    "id": "cachorros_am",
+    "ini": "05:30",
+    "fin": "06:00",
+    "act": "Cachorros: comida y limpieza",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   },
+   {
+    "id": "aseo",
+    "ini": "06:00",
+    "fin": "06:30",
+    "act": "Aseo, desayuno y almuerzo",
+    "tipo": "rutina",
+    "categoria": "cuidado",
+    "negociable": true
+   },
+   {
+    "id": "ida",
+    "ini": "07:00",
+    "fin": "08:00",
+    "act": "Transporte a la U",
+    "tipo": "micro",
+    "categoria": "transporte",
+    "negociable": true
+   },
+   {
+    "id": "clases",
+    "ini": "08:00",
+    "fin": "12:00",
+    "act": "Clases en la U",
+    "tipo": "ocupado",
+    "categoria": "universidad",
+    "negociable": false
+   },
+   {
+    "id": "pasantia_1",
+    "ini": "12:00",
+    "fin": "13:00",
+    "act": "Pasantia",
+    "tipo": "ocupado",
+    "categoria": "pasantia",
+    "negociable": true
+   },
+   {
+    "id": "almuerzo",
+    "ini": "13:00",
+    "fin": "13:30",
+    "act": "Almuerzo",
+    "tipo": "micro",
+    "categoria": "comida",
+    "negociable": true
+   },
+   {
+    "id": "pasantia_2",
+    "ini": "13:30",
+    "fin": "16:00",
+    "act": "Pasantia",
+    "tipo": "ocupado",
+    "categoria": "pasantia",
+    "negociable": true
+   },
+   {
+    "id": "trabajo",
+    "ini": "16:00",
+    "fin": "20:00",
+    "act": "Trabajo",
+    "tipo": "ocupado",
+    "categoria": "trabajo",
+    "negociable": true
+   },
+   {
+    "id": "salida",
+    "ini": "20:00",
+    "fin": "20:15",
+    "act": "Salida del trabajo",
+    "tipo": "micro",
+    "categoria": "transporte",
+    "negociable": true
+   },
+   {
+    "id": "cachorros_pm",
+    "ini": "22:00",
+    "fin": "22:15",
+    "act": "Cachorros: comida noche",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   }
+  ],
+  "miercoles": [
+   {
+    "id": "cachorros_am",
+    "ini": "05:30",
+    "fin": "06:00",
+    "act": "Cachorros: comida y limpieza",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   },
+   {
+    "id": "aseo",
+    "ini": "06:00",
+    "fin": "06:30",
+    "act": "Aseo, desayuno y almuerzo",
+    "tipo": "rutina",
+    "categoria": "cuidado",
+    "negociable": true
+   },
+   {
+    "id": "ida",
+    "ini": "07:00",
+    "fin": "08:00",
+    "act": "Transporte a la U",
+    "tipo": "micro",
+    "categoria": "transporte",
+    "negociable": true
+   },
+   {
+    "id": "clases",
+    "ini": "08:00",
+    "fin": "12:00",
+    "act": "Clases en la U",
+    "tipo": "ocupado",
+    "categoria": "universidad",
+    "negociable": false
+   },
+   {
+    "id": "pasantia_1",
+    "ini": "12:00",
+    "fin": "13:00",
+    "act": "Pasantia",
+    "tipo": "ocupado",
+    "categoria": "pasantia",
+    "negociable": true
+   },
+   {
+    "id": "almuerzo",
+    "ini": "13:00",
+    "fin": "13:30",
+    "act": "Almuerzo",
+    "tipo": "micro",
+    "categoria": "comida",
+    "negociable": true
+   },
+   {
+    "id": "pasantia_2",
+    "ini": "13:30",
+    "fin": "16:00",
+    "act": "Pasantia",
+    "tipo": "ocupado",
+    "categoria": "pasantia",
+    "negociable": true
+   },
+   {
+    "id": "trabajo",
+    "ini": "16:00",
+    "fin": "20:00",
+    "act": "Trabajo",
+    "tipo": "ocupado",
+    "categoria": "trabajo",
+    "negociable": true
+   },
+   {
+    "id": "ingles",
+    "ini": "19:00",
+    "fin": "21:00",
+    "act": "Ingles virtual, escuchando desde el trabajo y el camino",
+    "tipo": "paralelo",
+    "categoria": "ingles",
+    "negociable": false
+   },
+   {
+    "id": "vuelta",
+    "ini": "20:00",
+    "fin": "21:00",
+    "act": "Regreso a casa",
+    "tipo": "micro",
+    "categoria": "transporte",
+    "negociable": true
+   },
+   {
+    "id": "cachorros_pm",
+    "ini": "21:00",
+    "fin": "21:20",
+    "act": "Cachorros: comida noche",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   }
+  ],
+  "jueves": [
+   {
+    "id": "cachorros_am",
+    "ini": "05:30",
+    "fin": "06:00",
+    "act": "Cachorros: comida y limpieza",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   },
+   {
+    "id": "aseo",
+    "ini": "06:00",
+    "fin": "06:30",
+    "act": "Aseo, desayuno y almuerzo",
+    "tipo": "rutina",
+    "categoria": "cuidado",
+    "negociable": true
+   },
+   {
+    "id": "ida",
+    "ini": "07:00",
+    "fin": "08:00",
+    "act": "Transporte a la U",
+    "tipo": "micro",
+    "categoria": "transporte",
+    "negociable": true
+   },
+   {
+    "id": "clases",
+    "ini": "08:00",
+    "fin": "12:00",
+    "act": "Clases en la U",
+    "tipo": "ocupado",
+    "categoria": "universidad",
+    "negociable": false
+   },
+   {
+    "id": "pasantia_1",
+    "ini": "12:00",
+    "fin": "13:00",
+    "act": "Pasantia",
+    "tipo": "ocupado",
+    "categoria": "pasantia",
+    "negociable": true
+   },
+   {
+    "id": "almuerzo",
+    "ini": "13:00",
+    "fin": "13:30",
+    "act": "Almuerzo",
+    "tipo": "micro",
+    "categoria": "comida",
+    "negociable": true
+   },
+   {
+    "id": "pasantia_2",
+    "ini": "13:30",
+    "fin": "16:00",
+    "act": "Pasantia",
+    "tipo": "ocupado",
+    "categoria": "pasantia",
+    "negociable": true
+   },
+   {
+    "id": "trabajo",
+    "ini": "16:00",
+    "fin": "20:00",
+    "act": "Trabajo",
+    "tipo": "ocupado",
+    "categoria": "trabajo",
+    "negociable": true
+   },
+   {
+    "id": "salida",
+    "ini": "20:00",
+    "fin": "20:15",
+    "act": "Salida del trabajo",
+    "tipo": "micro",
+    "categoria": "transporte",
+    "negociable": true
+   },
+   {
+    "id": "cachorros_pm",
+    "ini": "22:00",
+    "fin": "22:15",
+    "act": "Cachorros: comida noche",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   }
+  ],
+  "viernes": [
+   {
+    "id": "cachorros_am",
+    "ini": "05:30",
+    "fin": "06:00",
+    "act": "Cachorros: comida y limpieza",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   },
+   {
+    "id": "aseo",
+    "ini": "06:00",
+    "fin": "06:30",
+    "act": "Aseo, desayuno y almuerzo",
+    "tipo": "rutina",
+    "categoria": "cuidado",
+    "negociable": true
+   },
+   {
+    "id": "ida",
+    "ini": "08:00",
+    "fin": "09:00",
+    "act": "Transporte a la pasantia",
+    "tipo": "micro",
+    "categoria": "transporte",
+    "negociable": true
+   },
+   {
+    "id": "pasantia_1",
+    "ini": "09:00",
+    "fin": "13:00",
+    "act": "Pasantia",
+    "tipo": "ocupado",
+    "categoria": "pasantia",
+    "negociable": true
+   },
+   {
+    "id": "almuerzo",
+    "ini": "13:00",
+    "fin": "13:30",
+    "act": "Almuerzo",
+    "tipo": "micro",
+    "categoria": "comida",
+    "negociable": true
+   },
+   {
+    "id": "pasantia_2",
+    "ini": "13:30",
+    "fin": "15:00",
+    "act": "Pasantia",
+    "tipo": "ocupado",
+    "categoria": "pasantia",
+    "negociable": true
+   },
+   {
+    "id": "trabajo",
+    "ini": "15:00",
+    "fin": "19:00",
+    "act": "Trabajo",
+    "tipo": "ocupado",
+    "categoria": "trabajo",
+    "negociable": true
+   },
+   {
+    "id": "vuelta",
+    "ini": "19:00",
+    "fin": "20:00",
+    "act": "Regreso escuchando ingles",
+    "tipo": "micro",
+    "categoria": "transporte",
+    "negociable": true
+   },
+   {
+    "id": "ingles",
+    "ini": "19:00",
+    "fin": "21:00",
+    "act": "Ingles virtual",
+    "tipo": "paralelo",
+    "categoria": "ingles",
+    "negociable": false
+   },
+   {
+    "id": "ingles_casa",
+    "ini": "20:00",
+    "fin": "21:00",
+    "act": "Ingles virtual en casa",
+    "tipo": "ocupado",
+    "categoria": "ingles",
+    "negociable": false
+   },
+   {
+    "id": "cachorros_pm",
+    "ini": "21:00",
+    "fin": "21:20",
+    "act": "Cachorros: comida noche",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   }
+  ],
+  "sabado": [
+   {
+    "id": "cachorros_am",
+    "ini": "06:00",
+    "fin": "06:30",
+    "act": "Cachorros: comida y limpieza",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   },
+   {
+    "id": "aseo",
+    "ini": "06:30",
+    "fin": "07:00",
+    "act": "Aseo y desayuno",
+    "tipo": "rutina",
+    "categoria": "cuidado",
+    "negociable": true
+   },
+   {
+    "id": "cachorros_pm",
+    "ini": "21:00",
+    "fin": "21:20",
+    "act": "Cachorros: comida noche",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   }
+  ],
+  "domingo": [
+   {
+    "id": "cachorros_am",
+    "ini": "06:00",
+    "fin": "06:30",
+    "act": "Cachorros: comida y limpieza",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   },
+   {
+    "id": "aseo",
+    "ini": "06:30",
+    "fin": "07:00",
+    "act": "Aseo y desayuno",
+    "tipo": "rutina",
+    "categoria": "cuidado",
+    "negociable": true
+   },
+   {
+    "id": "iglesia",
+    "ini": "07:00",
+    "fin": "12:00",
+    "act": "Iglesia, ida y vuelta",
+    "tipo": "ocupado",
+    "categoria": "iglesia",
+    "negociable": true
+   },
+   {
+    "id": "almuerzo",
+    "ini": "12:00",
+    "fin": "13:00",
+    "act": "Almuerzo",
+    "tipo": "micro",
+    "categoria": "comida",
+    "negociable": true
+   },
+   {
+    "id": "cachorros_pm",
+    "ini": "21:00",
+    "fin": "21:20",
+    "act": "Cachorros: comida noche",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   }
+  ]
+ },
+ "sin_pasantia": {
+  "viernes": [
+   {
+    "id": "cachorros_am",
+    "ini": "05:30",
+    "fin": "06:00",
+    "act": "Cachorros: comida y limpieza",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   },
+   {
+    "id": "aseo",
+    "ini": "06:00",
+    "fin": "06:30",
+    "act": "Aseo, desayuno y almuerzo",
+    "tipo": "rutina",
+    "categoria": "cuidado",
+    "negociable": true
+   },
+   {
+    "id": "ida",
+    "ini": "07:30",
+    "fin": "08:30",
+    "act": "Transporte al trabajo",
+    "tipo": "micro",
+    "categoria": "transporte",
+    "negociable": true
+   },
+   {
+    "id": "trabajo_am",
+    "ini": "08:30",
+    "fin": "13:00",
+    "act": "Trabajo jornada completa",
+    "tipo": "ocupado",
+    "categoria": "trabajo",
+    "negociable": true
+   },
+   {
+    "id": "almuerzo",
+    "ini": "13:00",
+    "fin": "13:30",
+    "act": "Almuerzo",
+    "tipo": "micro",
+    "categoria": "comida",
+    "negociable": true
+   },
+   {
+    "id": "trabajo_pm",
+    "ini": "13:30",
+    "fin": "17:00",
+    "act": "Trabajo jornada completa",
+    "tipo": "ocupado",
+    "categoria": "trabajo",
+    "negociable": true
+   },
+   {
+    "id": "vuelta",
+    "ini": "17:00",
+    "fin": "18:00",
+    "act": "Regreso a casa",
+    "tipo": "micro",
+    "categoria": "transporte",
+    "negociable": true
+   },
+   {
+    "id": "ingles",
+    "ini": "19:00",
+    "fin": "21:00",
+    "act": "Ingles virtual",
+    "tipo": "ocupado",
+    "categoria": "ingles",
+    "negociable": false
+   },
+   {
+    "id": "cachorros_pm",
+    "ini": "21:00",
+    "fin": "21:20",
+    "act": "Cachorros: comida noche",
+    "tipo": "rutina",
+    "categoria": "cachorros",
+    "negociable": true
+   }
+  ]
+ },
+ "flexibles": [
+  {
+   "id": "estudio",
+   "nombre": "Estudio o tarea de la U",
+   "tipo": "estudio",
+   "dur_min": 30,
+   "veces": 3,
+   "dias": [
+    "lunes",
+    "martes",
+    "miercoles",
+    "jueves",
+    "viernes",
+    "sabado",
+    "domingo"
+   ],
+   "categoria": "estudio",
+   "valor": 1.0
+  },
+  {
+   "id": "gym",
+   "nombre": "Gym, incluye traslado",
+   "tipo": "gym",
+   "dur_min": 90,
+   "veces": 3,
+   "dias": [
+    "martes",
+    "jueves",
+    "sabado"
+   ],
+   "categoria": "salud",
+   "valor": 1.0
+  },
+  {
+   "id": "limpiar_cuarto",
+   "nombre": "Limpiar mi cuarto",
+   "tipo": "hogar",
+   "dur_min": 45,
+   "veces": 1,
+   "dias": [
+    "sabado"
+   ],
+   "categoria": "hogar",
+   "valor": 0.6
+  },
+  {
+   "id": "limpiar_patio",
+   "nombre": "Limpiar el patio",
+   "tipo": "hogar",
+   "dur_min": 30,
+   "veces": 1,
+   "dias": [
+    "sabado"
+   ],
+   "categoria": "hogar",
+   "valor": 0.5
+  },
+  {
+   "id": "lavar_ropa",
+   "nombre": "Lavar mi ropa",
+   "tipo": "hogar",
+   "dur_min": 90,
+   "veces": 1,
+   "dias": [
+    "sabado"
+   ],
+   "categoria": "hogar",
+   "valor": 0.7
+  },
+  {
+   "id": "ropa_cachorros",
+   "nombre": "Lavar ropa de los cachorros",
+   "tipo": "hogar",
+   "dur_min": 30,
+   "veces": 1,
+   "dias": [
+    "sabado"
+   ],
+   "categoria": "cachorros",
+   "valor": 0.5
+  },
+  {
+   "id": "banar_cachorros",
+   "nombre": "Banar a los cachorros",
+   "tipo": "cachorros",
+   "dur_min": 45,
+   "veces": 1,
+   "dias": [
+    "sabado"
+   ],
+   "categoria": "cachorros",
+   "valor": 0.7
+  },
+  {
+   "id": "cocinar",
+   "nombre": "Cocinar",
+   "tipo": "hogar",
+   "dur_min": 60,
+   "veces": 1,
+   "dias": [
+    "sabado"
+   ],
+   "categoria": "hogar",
+   "valor": 0.6
+  },
+  {
+   "id": "pelicula",
+   "nombre": "Mi pelicula",
+   "tipo": "ocio",
+   "dur_min": 120,
+   "veces": 1,
+   "dias": [
+    "sabado",
+    "domingo"
+   ],
+   "categoria": "ocio",
+   "valor": 0.4
+  },
+  {
+   "id": "preparar_ropa",
+   "nombre": "Doblar y preparar ropa de la semana",
+   "tipo": "preparacion",
+   "dur_min": 45,
+   "veces": 1,
+   "dias": [
+    "domingo"
+   ],
+   "categoria": "hogar",
+   "valor": 0.6
+  },
+  {
+   "id": "alistar_cartera",
+   "nombre": "Alistar cartera de la U",
+   "tipo": "preparacion",
+   "dur_min": 15,
+   "veces": 1,
+   "dias": [
+    "domingo"
+   ],
+   "categoria": "preparacion",
+   "valor": 0.5
+  }
+ ],
+ "supuestos": [
+  "El ingles virtual de lunes, miercoles y viernes se escucha desde el trabajo y en el camino, por eso convive con esos bloques.",
+  "La iglesia del domingo ocupa de 07:00 a 12:00 contando ida y vuelta.",
+  "El gym va martes, jueves y sabado. El agente planificador decide la hora.",
+  "Sin pasantia, el viernes pasa a jornada completa de trabajo y el mediodia de lunes a jueves queda libre."
+ ]
+}

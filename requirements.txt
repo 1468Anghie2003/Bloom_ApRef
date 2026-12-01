@@ -1,0 +1,13 @@
+numpy
+scipy
+scikit-learn
+pandas
+matplotlib
+networkx
+pdfplumber
+openpyxl
+imageio
+pillow
+pygments
+flask
+winotify; sys_platform == "win32"

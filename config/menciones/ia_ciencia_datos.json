@@ -1,0 +1,547 @@
+{
+ "id": "ia_ciencia_datos",
+ "nombre": "Inteligencia Artificial y Ciencias de Datos",
+ "carrera": "Licenciatura en Informatica, UMSA",
+ "fuente": "Plan oficial, Resolucion HCU 533/2022 y complementacion H.C.U. 055/2025",
+ "verificada": true,
+ "titulo_intermedio": {
+  "nombre": "Tecnico Superior en Analisis de Datos",
+  "al_completar": "SEM:6"
+ },
+ "nota": "SEM:n significa semestre n vencido: todas las materias de los semestres 1 a n aprobadas. ELE-n son espacios de electiva que se cubren con cualquier electiva de la lista.",
+ "materias": [
+  {
+   "semestre": 1,
+   "sigla": "INF-111",
+   "nombre": "Programacion I",
+   "prerrequisitos": [],
+   "area": "programacion"
+  },
+  {
+   "semestre": 1,
+   "sigla": "INF-112",
+   "nombre": "Fundamentos digitales",
+   "prerrequisitos": [],
+   "area": "general"
+  },
+  {
+   "semestre": 1,
+   "sigla": "INF-113",
+   "nombre": "Programacion web I",
+   "prerrequisitos": [],
+   "area": "programacion"
+  },
+  {
+   "semestre": 1,
+   "sigla": "INF-114",
+   "nombre": "Algebra",
+   "prerrequisitos": [],
+   "area": "matematica"
+  },
+  {
+   "semestre": 1,
+   "sigla": "INF-115",
+   "nombre": "Calculo I",
+   "prerrequisitos": [],
+   "area": "matematica"
+  },
+  {
+   "semestre": 1,
+   "sigla": "INF-117",
+   "nombre": "Matematica discreta",
+   "prerrequisitos": [],
+   "area": "matematica"
+  },
+  {
+   "semestre": 2,
+   "sigla": "INF-121",
+   "nombre": "Programacion II",
+   "prerrequisitos": [
+    "INF-111"
+   ],
+   "area": "programacion"
+  },
+  {
+   "semestre": 2,
+   "sigla": "INF-122",
+   "nombre": "Programacion web II",
+   "prerrequisitos": [
+    "INF-113"
+   ],
+   "area": "programacion"
+  },
+  {
+   "semestre": 2,
+   "sigla": "INF-123",
+   "nombre": "Electronica general I",
+   "prerrequisitos": [
+    "INF-112"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 2,
+   "sigla": "INF-124",
+   "nombre": "Estadistica I",
+   "prerrequisitos": [
+    "INF-114",
+    "INF-117"
+   ],
+   "area": "estadistica"
+  },
+  {
+   "semestre": 2,
+   "sigla": "INF-125",
+   "nombre": "Algebra lineal",
+   "prerrequisitos": [
+    "INF-114"
+   ],
+   "area": "matematica"
+  },
+  {
+   "semestre": 2,
+   "sigla": "INF-126",
+   "nombre": "Calculo II",
+   "prerrequisitos": [
+    "INF-115"
+   ],
+   "area": "matematica"
+  },
+  {
+   "semestre": 3,
+   "sigla": "INF-131",
+   "nombre": "Programacion III",
+   "prerrequisitos": [
+    "INF-121"
+   ],
+   "area": "programacion"
+  },
+  {
+   "semestre": 3,
+   "sigla": "INF-132",
+   "nombre": "Base de datos I",
+   "prerrequisitos": [
+    "INF-121",
+    "INF-122"
+   ],
+   "area": "datos"
+  },
+  {
+   "semestre": 3,
+   "sigla": "INF-133",
+   "nombre": "Programacion web III",
+   "prerrequisitos": [
+    "INF-111",
+    "INF-122"
+   ],
+   "area": "programacion"
+  },
+  {
+   "semestre": 3,
+   "sigla": "INF-134",
+   "nombre": "Estadistica II",
+   "prerrequisitos": [
+    "INF-124"
+   ],
+   "area": "estadistica"
+  },
+  {
+   "semestre": 3,
+   "sigla": "DAT-135",
+   "nombre": "Calculo III",
+   "prerrequisitos": [
+    "INF-126"
+   ],
+   "area": "matematica"
+  },
+  {
+   "semestre": 3,
+   "sigla": "TRA-136",
+   "nombre": "Metodologia de la investigacion",
+   "prerrequisitos": [
+    "INF-124",
+    "INF-125"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 4,
+   "sigla": "DAT-241",
+   "nombre": "Programacion distribuida y paralela",
+   "prerrequisitos": [
+    "INF-131"
+   ],
+   "area": "programacion"
+  },
+  {
+   "semestre": 4,
+   "sigla": "DAT-242",
+   "nombre": "Metodos numericos I",
+   "prerrequisitos": [
+    "DAT-135"
+   ],
+   "area": "matematica"
+  },
+  {
+   "semestre": 4,
+   "sigla": "INF-243",
+   "nombre": "Investigacion operativa I",
+   "prerrequisitos": [
+    "INF-134"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 4,
+   "sigla": "INF-244",
+   "nombre": "Base de datos II",
+   "prerrequisitos": [
+    "INF-132"
+   ],
+   "area": "datos"
+  },
+  {
+   "semestre": 4,
+   "sigla": "DAT-245",
+   "nombre": "Inteligencia artificial",
+   "prerrequisitos": [
+    "INF-123",
+    "INF-125"
+   ],
+   "area": "ia"
+  },
+  {
+   "semestre": 4,
+   "sigla": "DAT-246",
+   "nombre": "Modelacion estadistica",
+   "prerrequisitos": [
+    "INF-134"
+   ],
+   "area": "estadistica"
+  },
+  {
+   "semestre": 5,
+   "sigla": "DAT-251",
+   "nombre": "Base de datos III",
+   "prerrequisitos": [
+    "INF-244"
+   ],
+   "area": "datos"
+  },
+  {
+   "semestre": 5,
+   "sigla": "DAT-252",
+   "nombre": "Metodos numericos II",
+   "prerrequisitos": [
+    "DAT-242"
+   ],
+   "area": "matematica"
+  },
+  {
+   "semestre": 5,
+   "sigla": "DAT-253",
+   "nombre": "Mineria de datos",
+   "prerrequisitos": [
+    "DAT-246"
+   ],
+   "area": "estadistica"
+  },
+  {
+   "semestre": 5,
+   "sigla": "DAT-254",
+   "nombre": "Investigacion operativa II",
+   "prerrequisitos": [
+    "INF-243"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 5,
+   "sigla": "DAT-255",
+   "nombre": "Aprendizaje automatico",
+   "prerrequisitos": [
+    "DAT-246"
+   ],
+   "area": "ia"
+  },
+  {
+   "semestre": 5,
+   "sigla": "TRA-256",
+   "nombre": "Legislacion informatica y etica",
+   "prerrequisitos": [
+    "SEM:3"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 6,
+   "sigla": "DAT-261",
+   "nombre": "Procesamiento del lenguaje natural",
+   "prerrequisitos": [
+    "DAT-251"
+   ],
+   "area": "ia"
+  },
+  {
+   "semestre": 6,
+   "sigla": "DAT-262",
+   "nombre": "Procesos estocasticos y series de tiempo",
+   "prerrequisitos": [
+    "INF-134",
+    "DAT-135"
+   ],
+   "area": "estadistica"
+  },
+  {
+   "semestre": 6,
+   "sigla": "DAT-263",
+   "nombre": "Analisis de datos",
+   "prerrequisitos": [
+    "DAT-253",
+    "DAT-254"
+   ],
+   "area": "estadistica"
+  },
+  {
+   "semestre": 6,
+   "sigla": "DAT-264",
+   "nombre": "Aprendizaje profundo",
+   "prerrequisitos": [
+    "DAT-255"
+   ],
+   "area": "ia"
+  },
+  {
+   "semestre": 6,
+   "sigla": "INF-266",
+   "nombre": "Taller de tecnico superior",
+   "prerrequisitos": [
+    "SEM:5"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 6,
+   "sigla": "ELE-1",
+   "nombre": "Electiva I",
+   "prerrequisitos": [
+    "SEM:5"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 7,
+   "sigla": "DAT-371",
+   "nombre": "Inteligencia de negocios",
+   "prerrequisitos": [
+    "DAT-254",
+    "DAT-264"
+   ],
+   "area": "ia"
+  },
+  {
+   "semestre": 7,
+   "sigla": "SIS-372",
+   "nombre": "Computacion en la nube",
+   "prerrequisitos": [
+    "DAT-261"
+   ],
+   "area": "datos"
+  },
+  {
+   "semestre": 7,
+   "sigla": "TRA-374",
+   "nombre": "Practica profesional",
+   "prerrequisitos": [
+    "SEM:5"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 7,
+   "sigla": "ELE-2",
+   "nombre": "Electiva II",
+   "prerrequisitos": [
+    "SEM:5"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 7,
+   "sigla": "ELE-3",
+   "nombre": "Electiva III",
+   "prerrequisitos": [
+    "SEM:5"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 8,
+   "sigla": "DAT-381",
+   "nombre": "Macrodatos y analitica de datos",
+   "prerrequisitos": [
+    "DAT-371"
+   ],
+   "area": "datos"
+  },
+  {
+   "semestre": 8,
+   "sigla": "DAT-382",
+   "nombre": "Visualizacion de datos",
+   "prerrequisitos": [
+    "DAT-263"
+   ],
+   "area": "datos"
+  },
+  {
+   "semestre": 8,
+   "sigla": "INF-384",
+   "nombre": "Taller de graduacion I",
+   "prerrequisitos": [
+    "SEM:7"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 8,
+   "sigla": "ELE-4",
+   "nombre": "Electiva IV",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 8,
+   "sigla": "ELE-5",
+   "nombre": "Electiva V",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 9,
+   "sigla": "INF-391",
+   "nombre": "Taller de graduacion II",
+   "prerrequisitos": [
+    "SEM:8"
+   ],
+   "area": "general"
+  }
+ ],
+ "electivas": [
+  {
+   "sigla": "DAT-311",
+   "nombre": "Calculo IV",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "matematica"
+  },
+  {
+   "sigla": "DAT-312",
+   "nombre": "Modelos generativos",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "ia"
+  },
+  {
+   "sigla": "DAT-313",
+   "nombre": "Comercio electronico y marketing digital",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "general"
+  },
+  {
+   "sigla": "INF-314",
+   "nombre": "Ingles tecnico",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "general"
+  },
+  {
+   "sigla": "INF-315",
+   "nombre": "Preparacion y evaluacion de proyectos",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "general"
+  },
+  {
+   "sigla": "INF-316",
+   "nombre": "Informatica forense",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "general"
+  },
+  {
+   "sigla": "INF-317",
+   "nombre": "Internet de las cosas",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "general"
+  },
+  {
+   "sigla": "DAT-318",
+   "nombre": "Simulacion de sistemas",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "general"
+  },
+  {
+   "sigla": "DAT-319",
+   "nombre": "Programacion de dispositivos moviles I",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "programacion"
+  },
+  {
+   "sigla": "INF-320",
+   "nombre": "Auditoria de sistemas",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "general"
+  },
+  {
+   "sigla": "DAT-321",
+   "nombre": "Seguridad de la informacion",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "general"
+  },
+  {
+   "sigla": "INF-325",
+   "nombre": "Derecho informatico",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "general"
+  },
+  {
+   "sigla": "INF-336",
+   "nombre": "Vision artificial y manejo de imagenes",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "ia"
+  },
+  {
+   "sigla": "INF-337",
+   "nombre": "Emprendimiento e innovacion tecnologica",
+   "prerrequisitos": [
+    "SEM:6"
+   ],
+   "area": "general"
+  }
+ ]
+}

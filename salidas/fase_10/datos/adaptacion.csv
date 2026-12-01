@@ -1,0 +1,161 @@
+﻿variante,semana,retorno
+Q-learning preentrenado,1,40.2425
+Q-learning preentrenado,2,44.772499999999994
+Q-learning preentrenado,3,48.887499999999996
+Q-learning preentrenado,4,50.8675
+Q-learning preentrenado,5,49.69500000000001
+Q-learning preentrenado,6,47.6025
+Q-learning preentrenado,7,48.480000000000004
+Q-learning preentrenado,8,50.84749999999999
+Q-learning preentrenado,9,44.777499999999996
+Q-learning preentrenado,10,45.99249999999999
+Q-learning preentrenado,11,47.324999999999996
+Q-learning preentrenado,12,51.2375
+Q-learning preentrenado,13,46.220000000000006
+Q-learning preentrenado,14,47.739999999999995
+Q-learning preentrenado,15,45.39
+Q-learning preentrenado,16,47.81999999999999
+Q-learning preentrenado,17,52.785000000000004
+Q-learning preentrenado,18,46.8575
+Q-learning preentrenado,19,49.277499999999996
+Q-learning preentrenado,20,46.902499999999996
+Q-learning preentrenado,21,49.282500000000006
+Q-learning preentrenado,22,50.639999999999986
+Q-learning preentrenado,23,46.964999999999996
+Q-learning preentrenado,24,50.230000000000004
+Q-learning preentrenado,25,52.93000000000001
+Q-learning preentrenado,26,48.5925
+Q-learning preentrenado,27,45.2275
+Q-learning preentrenado,28,46.214999999999996
+Q-learning preentrenado,29,47.230000000000004
+Q-learning preentrenado,30,46.535
+Q-learning preentrenado,31,44.0575
+Q-learning preentrenado,32,50.942499999999995
+Q-learning preentrenado,33,47.14
+Q-learning preentrenado,34,44.305
+Q-learning preentrenado,35,50.86749999999999
+Q-learning preentrenado,36,51.15500000000001
+Q-learning preentrenado,37,49.532500000000006
+Q-learning preentrenado,38,46.8575
+Q-learning preentrenado,39,52.010000000000005
+Q-learning preentrenado,40,51.095
+SARSA preentrenado,1,50.6025
+SARSA preentrenado,2,47.959999999999994
+SARSA preentrenado,3,47.89
+SARSA preentrenado,4,51.364999999999995
+SARSA preentrenado,5,48.17999999999999
+SARSA preentrenado,6,50.855
+SARSA preentrenado,7,49.8225
+SARSA preentrenado,8,49.91
+SARSA preentrenado,9,47.71499999999999
+SARSA preentrenado,10,49.192499999999995
+SARSA preentrenado,11,52.84999999999999
+SARSA preentrenado,12,47.275
+SARSA preentrenado,13,48.74499999999999
+SARSA preentrenado,14,52.43249999999999
+SARSA preentrenado,15,47.8025
+SARSA preentrenado,16,47.8925
+SARSA preentrenado,17,48.2525
+SARSA preentrenado,18,46.7525
+SARSA preentrenado,19,47.714999999999996
+SARSA preentrenado,20,50.285000000000004
+SARSA preentrenado,21,48.9725
+SARSA preentrenado,22,49.9175
+SARSA preentrenado,23,51.46
+SARSA preentrenado,24,49.4825
+SARSA preentrenado,25,48.097500000000004
+SARSA preentrenado,26,46.724999999999994
+SARSA preentrenado,27,50.605000000000004
+SARSA preentrenado,28,45.3325
+SARSA preentrenado,29,47.5775
+SARSA preentrenado,30,47.56999999999999
+SARSA preentrenado,31,47.015
+SARSA preentrenado,32,47.269999999999996
+SARSA preentrenado,33,48.9625
+SARSA preentrenado,34,52.73
+SARSA preentrenado,35,50.00750000000001
+SARSA preentrenado,36,51.7
+SARSA preentrenado,37,45.75750000000001
+SARSA preentrenado,38,47.2225
+SARSA preentrenado,39,50.68249999999999
+SARSA preentrenado,40,53.4525
+Q-learning desde cero,1,27.827500000000004
+Q-learning desde cero,2,25.915000000000003
+Q-learning desde cero,3,29.65500000000001
+Q-learning desde cero,4,27.05
+Q-learning desde cero,5,32.31250000000001
+Q-learning desde cero,6,32.720000000000006
+Q-learning desde cero,7,31.729999999999997
+Q-learning desde cero,8,32.40500000000001
+Q-learning desde cero,9,32.862500000000004
+Q-learning desde cero,10,33.865
+Q-learning desde cero,11,31.425
+Q-learning desde cero,12,31.805000000000007
+Q-learning desde cero,13,35.045
+Q-learning desde cero,14,30.875000000000007
+Q-learning desde cero,15,32.230000000000004
+Q-learning desde cero,16,33.045
+Q-learning desde cero,17,32.425000000000004
+Q-learning desde cero,18,34.71249999999999
+Q-learning desde cero,19,34.032500000000006
+Q-learning desde cero,20,36.065
+Q-learning desde cero,21,35.6075
+Q-learning desde cero,22,31.465000000000003
+Q-learning desde cero,23,31.262500000000006
+Q-learning desde cero,24,36.495
+Q-learning desde cero,25,33.857499999999995
+Q-learning desde cero,26,33.50000000000001
+Q-learning desde cero,27,36.37750000000001
+Q-learning desde cero,28,34.105000000000004
+Q-learning desde cero,29,36.03999999999999
+Q-learning desde cero,30,36.1275
+Q-learning desde cero,31,34.697500000000005
+Q-learning desde cero,32,31.392500000000002
+Q-learning desde cero,33,35.48
+Q-learning desde cero,34,33.910000000000004
+Q-learning desde cero,35,35.52
+Q-learning desde cero,36,36.53749999999999
+Q-learning desde cero,37,35.7325
+Q-learning desde cero,38,33.040000000000006
+Q-learning desde cero,39,36.8925
+Q-learning desde cero,40,34.497499999999995
+Reglas fijas,1,13.932125
+Reglas fijas,2,13.932125
+Reglas fijas,3,13.932125
+Reglas fijas,4,13.932125
+Reglas fijas,5,13.932125
+Reglas fijas,6,13.932125
+Reglas fijas,7,13.932125
+Reglas fijas,8,13.932125
+Reglas fijas,9,13.932125
+Reglas fijas,10,13.932125
+Reglas fijas,11,13.932125
+Reglas fijas,12,13.932125
+Reglas fijas,13,13.932125
+Reglas fijas,14,13.932125
+Reglas fijas,15,13.932125
+Reglas fijas,16,13.932125
+Reglas fijas,17,13.932125
+Reglas fijas,18,13.932125
+Reglas fijas,19,13.932125
+Reglas fijas,20,13.932125
+Reglas fijas,21,13.932125
+Reglas fijas,22,13.932125
+Reglas fijas,23,13.932125
+Reglas fijas,24,13.932125
+Reglas fijas,25,13.932125
+Reglas fijas,26,13.932125
+Reglas fijas,27,13.932125
+Reglas fijas,28,13.932125
+Reglas fijas,29,13.932125
+Reglas fijas,30,13.932125
+Reglas fijas,31,13.932125
+Reglas fijas,32,13.932125
+Reglas fijas,33,13.932125
+Reglas fijas,34,13.932125
+Reglas fijas,35,13.932125
+Reglas fijas,36,13.932125
+Reglas fijas,37,13.932125
+Reglas fijas,38,13.932125
+Reglas fijas,39,13.932125
+Reglas fijas,40,13.932125

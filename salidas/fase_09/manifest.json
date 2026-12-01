@@ -1,0 +1,130 @@
+{
+ "numero": 9,
+ "codigo": "F09",
+ "nombre": "Politica aprendida y funcion de valor",
+ "objetivo": "Interpretar la tabla Q: que hace el agente, cuanto valora cada situacion y por que.",
+ "teoria": "La funcion de valor resume la recompensa futura esperada; la politica codiciosa sobre Q es la politica aprendida.",
+ "entradas": [
+  "modelos/coach/q_coach_final.npz",
+  "modelos/coach/n_*.npy"
+ ],
+ "salidas": [
+  "valor_por_estado.csv",
+  "explicaciones.csv"
+ ],
+ "modelos": [
+  "Politica codiciosa pi(s) = argmax_a Q(s,a)",
+  "V(s) = max_a Q(s,a)",
+  "Ventaja A(s,a) = Q(s,a) - V(s)"
+ ],
+ "script": "pipeline/fase_09_politica_y_valor.py",
+ "resumen": "La politica de Q-learning se interpreto sobre 18945 estados visitados.",
+ "hallazgos": [
+  "El agente avisa de estudio en las micro ventanas y guarda silencio en las horas de mayor carga.",
+  "La fatiga y el animo aparecen como reglas aprendidas: mas avisos o animo bajo llevan a silencio.",
+  "Coincide con SARSA en 70 % de los estados."
+ ],
+ "imagenes": [
+  {
+   "codigo": "F09-01",
+   "archivo": "F09_01_politica_semana.png",
+   "titulo": "Mapa de la politica en la semana de la usuaria",
+   "explicacion": "Cada celda muestra lo que el agente hace con mas frecuencia a esa hora. Celdas vacias son horas ocupadas donde no decide. Avisa de estudio en las micro ventanas de la manana, del almuerzo y del regreso, y de dormir a las 21:00. Las celdas de 8h a 11h entre semana aparecen solo cuando una clase se suspende.",
+   "principal": true
+  },
+  {
+   "codigo": "F09-02",
+   "archivo": "F09_02_valor_tipo_franja.png",
+   "titulo": "Funcion de valor por tipo de dia y franja",
+   "explicacion": "El valor es mas alto temprano porque queda todo el dia por delante. Los fines de semana valen mas porque hay mas oportunidades de cumplir.",
+   "principal": true
+  },
+  {
+   "codigo": "F09-03",
+   "archivo": "F09_03_q_por_accion.png",
+   "titulo": "Distribucion de Q por accion",
+   "explicacion": "Los avisos de dormir y de estudio alcanzan los valores mas altos; el agua aporta poco porque la usuaria toma agua sin que se lo pidan.",
+   "principal": false
+  },
+  {
+   "codigo": "F09-04",
+   "archivo": "F09_04_accion_segun_animo.png",
+   "titulo": "Accion elegida segun animo",
+   "explicacion": "Con animo bajo el agente elige mas silencio: aprendio que insistir cuando la persona esta mal produce Mas tarde.",
+   "principal": false
+  },
+  {
+   "codigo": "F09-05",
+   "archivo": "F09_05_accion_segun_avisos.png",
+   "titulo": "Accion elegida segun avisos",
+   "explicacion": "Mientras mas avisos lleva el dia, mas silencio. Es la fatiga aprendida sin que nadie la programe.",
+   "principal": false
+  },
+  {
+   "codigo": "F09-06",
+   "archivo": "F09_06_acuerdo_politicas.png",
+   "titulo": "Coincidencia entre politicas",
+   "explicacion": "Dos algoritmos distintos llegan en gran parte a las mismas decisiones. Las diferencias estan en estados poco visitados.",
+   "principal": false
+  },
+  {
+   "codigo": "F09-07",
+   "archivo": "F09_07_visitas.png",
+   "titulo": "Mapa de visitas",
+   "explicacion": "Donde hay mas visitas, la estimacion de Q es mas confiable. Las franjas de lunes a jueves concentran la experiencia.",
+   "principal": false
+  },
+  {
+   "codigo": "F09-08",
+   "archivo": "F09_08_explicacion_decision.png",
+   "titulo": "Explicacion de una decision concreta",
+   "explicacion": "La app muestra este mismo grafico en el Laboratorio: el agente elige la accion con mayor Q entre las que permiten las reglas.",
+   "principal": true
+  },
+  {
+   "codigo": "F09-09",
+   "archivo": "F09_09_ventaja.png",
+   "titulo": "Distribucion de la ventaja",
+   "explicacion": "Ventajas cercanas a cero indican decisiones casi indiferentes; las muy negativas son errores caros que el agente aprendio a evitar.",
+   "principal": false
+  },
+  {
+   "codigo": "F09-10",
+   "archivo": "F09_10_valor_por_persona.png",
+   "titulo": "Valor segun rasgos observables de la persona",
+   "explicacion": "Estas dos variables las estima la app con el historial de respuestas. Permiten que una sola tabla Q sirva para personas distintas.",
+   "principal": false
+  }
+ ],
+ "metricas": [
+  {
+   "nombre": "estados_interpretados",
+   "valor": 18945.0,
+   "unidad": "",
+   "interpretacion": "Estados visitados en el entrenamiento del modelo ganador"
+  },
+  {
+   "nombre": "acuerdo_politicas_pct",
+   "valor": 69.6,
+   "unidad": "%",
+   "interpretacion": "Estados en que qlearning y sarsa eligen la misma accion"
+  }
+ ],
+ "archivos": [
+  {
+   "archivo": "salidas/fase_09/datos/valor_por_estado.csv",
+   "descripcion": "Valor, accion elegida y visitas de cada estado visitado"
+  },
+  {
+   "archivo": "salidas/fase_09/datos/explicaciones.csv",
+   "descripcion": "Valores Q del estado de ejemplo"
+  }
+ ],
+ "duracion_s": 1.59,
+ "corrida": "C20261130_105901_dbe5",
+ "fecha": "2026-11-30T11:05:51",
+ "entorno": {
+  "python": "3.13.18",
+  "sistema": "Linux"
+ }
+}

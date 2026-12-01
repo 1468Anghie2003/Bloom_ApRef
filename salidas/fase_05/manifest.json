@@ -1,0 +1,153 @@
+{
+ "numero": 5,
+ "codigo": "F05",
+ "nombre": "Tipos de dia con aprendizaje no supervisado",
+ "objetivo": "Agrupar dias simulados en pocos tipos para que el agente de RL generalice entre dias parecidos.",
+ "teoria": "Aprendizaje no supervisado: encontrar estructura sin etiquetas. Los grupos pasan a ser parte del estado del MDP.",
+ "entradas": [
+  "Rutina de la fase 01",
+  "Incertidumbre de calendario simulada"
+ ],
+ "salidas": [
+  "dias_simulados.csv",
+  "metricas_k.csv",
+  "modelos/tipos_dia.json"
+ ],
+ "modelos": [
+  "K-means",
+  "HDBSCAN",
+  "OPTICS",
+  "PCA para visualizar"
+ ],
+ "script": "pipeline/fase_05_tipos_de_dia.py",
+ "resumen": "Se eligieron 6 tipos de dia: Domingo, Dia laboral cargado, Sabado de tareas, Dia laboral con hueco, Dia laboral cargado con examen, Domingo con examen.",
+ "hallazgos": [
+  "Los lunes a jueves comparten casi el mismo tipo, lo que permite aprender de cuatro dias a la vez.",
+  "HDBSCAN y OPTICS confirman estructura, pero con mas subgrupos de los convenientes para la tabla Q."
+ ],
+ "imagenes": [
+  {
+   "codigo": "F05-01",
+   "archivo": "F05_01_codo.png",
+   "titulo": "Metodo del codo",
+   "explicacion": "La inercia baja rapido hasta pocos grupos y luego se aplana. La linea marca el k elegido.",
+   "principal": false
+  },
+  {
+   "codigo": "F05-02",
+   "archivo": "F05_02_metricas_k.png",
+   "titulo": "Tres metricas de calidad por k",
+   "explicacion": "Las tres metricas coinciden en una zona de k pequenos. Se elige por silueta y con tope de 6 para que el estado del agente siga siendo manejable.",
+   "principal": true
+  },
+  {
+   "codigo": "F05-03",
+   "archivo": "F05_03_pca_tipos.png",
+   "titulo": "Tipos de dia proyectados con PCA",
+   "explicacion": "Cada punto es un dia simulado. Las estrellas son los centroides. Los grupos se separan sobre todo por la carga de la jornada y por si hay examen.",
+   "principal": true
+  },
+  {
+   "codigo": "F05-04",
+   "archivo": "F05_04_centroides.png",
+   "titulo": "Perfil de cada tipo de dia",
+   "explicacion": "Permite nombrar cada grupo: los dias laborales cargados tienen casi cero horas libres; el sabado concentra tareas y horas libres.",
+   "principal": false
+  },
+  {
+   "codigo": "F05-05",
+   "archivo": "F05_05_tamanos.png",
+   "titulo": "Tamano de cada grupo",
+   "explicacion": "Los grupos son desbalanceados porque la semana tiene 4 dias laborales parecidos y un solo sabado.",
+   "principal": false
+  },
+  {
+   "codigo": "F05-06",
+   "archivo": "F05_06_composicion_semana.png",
+   "titulo": "Composicion por dia de la semana",
+   "explicacion": "Un mismo lunes puede caer en distinto tipo si hay examen o clase libre. Por eso el tipo de dia aporta informacion que el nombre del dia no tiene.",
+   "principal": false
+  },
+  {
+   "codigo": "F05-07",
+   "archivo": "F05_07_silueta_muestras.png",
+   "titulo": "Grafico de silueta",
+   "explicacion": "Casi todas las muestras tienen silueta positiva: estan mas cerca de su grupo que del vecino.",
+   "principal": false
+  },
+  {
+   "codigo": "F05-08",
+   "archivo": "F05_08_hdbscan.png",
+   "titulo": "Contraste con HDBSCAN",
+   "explicacion": "HDBSCAN encuentra subgrupos mas finos. Seria util para describir, pero multiplicaria los estados del agente; por eso se queda K-means.",
+   "principal": false
+  },
+  {
+   "codigo": "F05-09",
+   "archivo": "F05_09_optics.png",
+   "titulo": "Diagrama de alcanzabilidad de OPTICS",
+   "explicacion": "Los valles son grupos densos. La forma escalonada confirma que hay pocos grupos grandes y varios subtipos pequenos.",
+   "principal": false
+  },
+  {
+   "codigo": "F05-10",
+   "archivo": "F05_10_reduccion_estados.png",
+   "titulo": "Reduccion del espacio de estados",
+   "explicacion": "Usar el tipo de dia en vez de describir hora por hora la disponibilidad reduce el espacio de estados en mas de un orden de magnitud.",
+   "principal": false
+  }
+ ],
+ "metricas": [
+  {
+   "nombre": "k_elegido",
+   "valor": 6.0,
+   "unidad": "",
+   "interpretacion": "Numero de tipos de dia elegido por silueta entre 3 y 6, tope para no inflar la tabla Q"
+  },
+  {
+   "nombre": "silueta",
+   "valor": 0.794,
+   "unidad": "",
+   "interpretacion": "Silueta del modelo elegido; mas cerca de 1 es mejor"
+  },
+  {
+   "nombre": "hdbscan_grupos",
+   "valor": 14.0,
+   "unidad": "",
+   "interpretacion": "Grupos que encuentra HDBSCAN; detecta subtipos finos que no convienen al estado"
+  },
+  {
+   "nombre": "hdbscan_ruido_pct",
+   "valor": 5.6,
+   "unidad": "%",
+   "interpretacion": "Porcentaje de dias que HDBSCAN deja como ruido"
+  },
+  {
+   "nombre": "estados_con_tipos",
+   "valor": 183708.0,
+   "unidad": "",
+   "interpretacion": "Estados posibles del agente coach usando tipos de dia"
+  }
+ ],
+ "archivos": [
+  {
+   "archivo": "salidas/fase_05/datos/dias_simulados.csv",
+   "descripcion": "4000 dias simulados con sus rasgos"
+  },
+  {
+   "archivo": "salidas/fase_05/datos/metricas_k.csv",
+   "descripcion": "Metricas de calidad de K-means para k de 2 a 8"
+  },
+  {
+   "archivo": "modelos/tipos_dia.json",
+   "descripcion": "Modelo de tipos de dia que usa el agente"
+  }
+ ],
+ "duracion_s": 3.67,
+ "corrida": "C20261130_105901_dbe5",
+ "fecha": "2026-11-30T10:59:21",
+ "entorno": {
+  "python": "3.13.18",
+  "sistema": "Linux"
+ }
+}

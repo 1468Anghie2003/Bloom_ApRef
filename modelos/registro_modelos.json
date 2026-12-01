@@ -1,0 +1,23 @@
+{
+ "coach": {
+  "algoritmo": "qlearning",
+  "nombre": "Q-learning",
+  "semilla": 2,
+  "motivo": "tiene el mayor retorno medio y tambien menos Mas tarde que Expected SARSA (p = 0.497)",
+  "corrida": "C20261130_105901_dbe5",
+  "retorno_prueba": 47.11280555555556,
+  "mas_tarde": 3.658333333333333,
+  "archivo": "modelos/coach/q_coach_final.npz",
+  "sha1": "2833bb742f20"
+ },
+ "planificador": {
+  "algoritmo": "qlearning",
+  "nombre": "Q-learning",
+  "semilla": 2,
+  "corrida": "C20261130_105901_dbe5",
+  "retorno_prueba": 16.864895833333332,
+  "archivo": "modelos/planificador/q_plan_final.npz",
+  "sha1": "30307c619953",
+  "motivo": "mayor retorno medio entre 3 algoritmos; supera a la heuristica codiciosa con p = 0.017"
+ }
+}

@@ -1,0 +1,26 @@
+# documentos personales: nunca se suben
+_privado/
+config/usuario_local.json
+config/perfil_local.json
+config/*.local.txt
+
+# datos de uso de la app: base de datos, tablas Q personales y documentos subidos
+app/datos/
+
+# entorno y cache
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+*.log
+resultados.zip
+informe/.cache_img/
+informe/generador/bloques.json
+informe/*_revision.pdf
+informe/.~lock*
+
+# informe final de la entrega: no se sube al repositorio
+informe/*.docx
+informe/*.pdf
+informe/capturas/
+informe/capturas_anotadas/

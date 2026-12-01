@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es" data-paleta="rosa" data-modo="claro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloom · Proceso</title>
+<link rel="icon" href="/web/img/icono.png">
+<link rel="stylesheet" href="/web/css/base.css">
+<link rel="stylesheet" href="/web/css/app.css">
+<link rel="stylesheet" href="/web/css/demos.css">
+<link rel="stylesheet" href="/web/css/proceso.css">
+</head>
+<body>
+<nav class="barra" id="barra">
+  <a class="marca-mini firma" href="/">Bloom</a>
+  <div class="enlaces">
+    <a href="#intro">Inicio</a><a href="#rl">Componentes</a><a href="#fases">Fases</a><a href="#vivo">Entrenamiento en vivo</a>
+    <a href="#plan">Planificación en vivo</a><a href="#resultados">Resultados</a><a href="#conclusiones">Conclusiones</a><a href="#bitacora">Bitácora</a>
+  </div>
+  <div class="fila"><a class="btn sec peq" href="/" id="salir-proceso" title="Volver al inicio de sesión">Salir al login</a><button class="btn fant peq" id="modo"></button><select id="paleta" class="peq-sel"></select></div>
+  <div class="progreso-lectura" id="progreso-lectura"></div>
+</nav>
+
+<header class="hero" id="intro">
+  <div class="hero-txt">
+    <div class="etiqueta">Machine Learning · Aprendizaje por refuerzo</div>
+    <h1 class="titulo-hero">Un coach que <span class="acento">aprende</span> cuándo hablar<br>y una semana que se <span class="acento">organiza sola</span></h1>
+    <p class="suave lead">Bloom combina dos agentes de aprendizaje por refuerzo tabular. El coach decide cada hora si avisar y de qué. El planificador coloca estudio, gym y quehaceres alrededor de la universidad, la pasantía y el trabajo. Ambos se entrenaron en simulación, se evaluaron en personas nunca vistas y siguen aprendiendo en uso.</p>
+    <div class="fila" style="margin-top:22px"><a class="btn" href="#fases">Recorrer las 12 fases</a><a class="btn sec" href="#vivo">Ver entrenar al agente</a></div>
+  </div>
+  <div class="hero-kpis" id="hero-kpis"></div>
+</header>
+
+<section class="seccion" id="rl">
+  <div class="cab-seccion"><div class="etiqueta">Marco teórico aplicado</div><h2>Los componentes del aprendizaje por refuerzo en Bloom</h2>
+    <p class="suave">Haz clic en cada pieza del ciclo para ver qué es en teoría y qué es en este proyecto.</p></div>
+  <div class="rl-grid">
+    <div class="tarjeta ciclo-cont"><svg id="ciclo" viewBox="0 0 560 400"></svg></div>
+    <div class="tarjeta" id="rl-detalle"></div>
+  </div>
+  <div class="r3" style="margin-top:18px">
+    <div class="tarjeta alzar"><div class="etiqueta">Ecuación de Bellman de optimalidad</div><div class="formula">Q*(s,a) = E[ r + γ · max<sub>a'</sub> Q*(s',a') ]</div><p class="mini suave">El valor de una acción es la recompensa inmediata más el mejor valor esperado del estado siguiente, descontado por γ.</p></div>
+    <div class="tarjeta alzar"><div class="etiqueta">Q-learning, fuera de política</div><div class="formula">Q(s,a) ← Q(s,a) + α [ r + γ max<sub>a'</sub> Q(s',a') − Q(s,a) ]</div><p class="mini suave">Aprende la política codiciosa aunque explore con ε. Fue el algoritmo elegido para el coach y para el planificador.</p></div>
+    <div class="tarjeta alzar"><div class="etiqueta">SARSA, dentro de política</div><div class="formula">Q(s,a) ← Q(s,a) + α [ r + γ Q(s',a') − Q(s,a) ]</div><p class="mini suave">Usa la acción que realmente tomará, incluida la exploración, por eso es más prudente mientras aprende. Su comparación con Q-learning está en Resultados.</p></div>
+  </div>
+</section>
+
+<section class="seccion" id="fases">
+  <div class="cab-seccion"><div class="etiqueta">Pipeline en Python</div><h2>Doce fases, del documento al modelo en uso</h2>
+    <p class="suave">Cada fase tiene su demostración en vivo con datos reales de la corrida, sus imágenes numeradas, sus métricas y su script. Elige una fase o recórrelas todas seguidas.</p>
+    <button class="btn" id="tour-fases" style="margin-top:10px">▶ Recorrer las 12 fases en vivo</button></div>
+  <div class="linea-tiempo" id="linea"></div>
+  <div class="tarjeta fase-panel" id="fase-panel"></div>
+</section>
+
+<section class="seccion" id="vivo">
+  <div class="cab-seccion"><div class="etiqueta">Fase en vivo</div><h2>Entrenamiento en vivo: Q-learning contra SARSA</h2>
+    <p class="suave">Los dos algoritmos aprenden a la vez sobre semanas simuladas. Cada semana el agente decide 126 veces si avisar. Verde es recompensa, borgoña es castigo.</p></div>
+  <div class="fila" style="margin-bottom:14px">
+    <button class="btn" id="v-iniciar">Iniciar entrenamiento</button>
+    <select id="v-ep" style="width:auto"><option value="6000">6 000 semanas, unos 15 s</option><option value="12000" selected>12 000 semanas, unos 30 s</option><option value="20000">20 000 semanas, menos de un minuto</option></select>
+    <span class="mini suave" id="v-estado">Listo para entrenar desde cero.</span>
+  </div>
+  <div class="vivo-grid">
+    <div class="tarjeta"><div class="fila entre"><h3>Retorno por semana</h3><span class="chip" id="v-eps">ε 1.00</span></div><div class="graf alto" id="g-vivo"></div></div>
+    <div class="col">
+      <div class="r2"><div class="tarjeta alzar"><div class="etiqueta">Semanas</div><div class="numero" id="v-n">0</div></div>
+        <div class="tarjeta alzar"><div class="etiqueta">Prueba en 12 personas nuevas</div><div class="mini" id="v-prueba">Q-learning · SARSA</div></div></div>
+      <div class="tarjeta"><h3>Reglas que el agente no puede romper</h3>
+        <ul class="reglas"><li>Máximo 6 avisos por día</li><li>No avisa en horas ocupadas: clases, pasantía y trabajo</li><li>No repite el mismo aviso en menos de dos horas</li>
+          <li>El aviso de dormir solo desde las 21:00</li><li>No avisa de agua si ya cumplió la meta</li></ul>
+        <p class="mini suave">Se aplican como máscara de acciones: el agente solo elige entre las permitidas.</p></div>
+    </div>
+  </div>
+  <div class="r3" style="margin-top:18px">
+    <div class="tarjeta"><h3>Lo que va aprendiendo</h3><p class="mini suave">Error TD medio: cuánto se corrige la tabla Q en cada paso. Baja cuando el agente ya predice bien.</p><div class="graf" id="g-vivo-td"></div></div>
+    <div class="tarjeta"><h3>Estados que ya conoce</h3><p class="mini suave">Filas de la tabla Q visitadas al menos una vez. Explorar al inicio llena la tabla.</p><div class="graf" id="g-vivo-est"></div></div>
+    <div class="tarjeta"><h3>Más tarde por semana</h3><p class="mini suave">El castigo más fuerte. Un buen coach aprende a no molestar.</p><div class="graf" id="g-vivo-mt"></div></div>
+  </div>
+  <div class="r2" style="margin-top:18px">
+    <div class="tarjeta"><h3>Qué decide el agente en una semana de prueba</h3><p class="mini suave">Acciones de Q-learning en la última semana evaluada, sin exploración.</p><div class="graf" id="g-vivo-acc"></div></div>
+    <div class="tarjeta"><h3>Recompensas contra castigos</h3><p class="mini suave">Suma de lo positivo y de lo negativo que recibió en esa semana. La política mejora cuando lo verde crece y lo borgoña se achica.</p><div class="graf" id="g-vivo-rc"></div></div>
+  </div>
+  <div class="tarjeta" style="margin-top:18px"><div class="fila entre"><h3>Lo que hizo el agente en la última semana simulada</h3><span class="mini suave" id="v-traza-info"></span></div>
+    <div id="v-semana" class="semana-vivo"></div></div>
+  <div class="tarjeta" style="margin-top:18px">
+    <div class="fila entre"><h3>Fotos del entrenamiento completo</h3><div class="fila"><span class="chip on" data-alg="qlearning">Q-learning</span><span class="chip" data-alg="sarsa">SARSA</span><span class="chip" data-alg="esarsa">Expected SARSA</span><span class="chip" data-alg="dynaq">Dyna-Q</span></div></div>
+    <p class="mini suave">Como los cuadros del carro y el péndulo de clase: la misma semana vista en distintos momentos del entrenamiento de 40 000 semanas.</p>
+    <input type="range" id="foto-rango" min="0" max="0" value="0" style="margin:10px 0">
+    <div class="fila" style="gap:20px;align-items:flex-start"><img id="foto" class="foto-ent" alt=""><div id="foto-info" class="mini" style="min-width:200px"></div></div>
+  </div>
+</section>
+
+<section class="seccion" id="plan">
+  <div class="cab-seccion"><div class="etiqueta">Fase en vivo</div><h2>Planificación en vivo</h2>
+    <p class="suave">El planificador coloca cada tarea flexible en el día y la franja con mayor valor Q entre las permitidas. Agrega cambios y mira cómo reorganiza la semana.</p></div>
+  <div class="r3" style="margin-bottom:16px">
+    <div class="tarjeta alzar"><div class="etiqueta">1. Lo fijo no se mueve</div><p class="mini">Clases, pasantía, trabajo, inglés e iglesia se pintan primero. Son los bloques sólidos. Un evento o un examen nuevo se suman a lo fijo.</p></div>
+    <div class="tarjeta alzar"><div class="etiqueta">2. Cada tarea flexible es una decisión</div><p class="mini">Para estudio, gym y tareas de la casa el agente mira su estado: qué tarea es, cuántas lleva y cuántos huecos quedan. Tiene 42 acciones posibles, 7 días por 6 franjas, y solo puede usar los huecos donde la tarea entra.</p></div>
+    <div class="tarjeta alzar"><div class="etiqueta">3. Elige la de mayor valor Q</div><p class="mini">Entre las franjas permitidas toma la de mayor Q, aprendido en 25 000 semanas simuladas. Abajo ves cada decisión con su Q y la segunda mejor opción. Si un estudio no entra en su día, se compensa el fin de semana.</p></div>
+  </div>
+  <p class="mini suave" style="margin:-4px 0 12px">Prueba: marca un cambio, pulsa Organizar y mira cómo los bloques con borde punteado, los del agente, buscan otro lugar.</p>
+  <div class="fila" style="margin-bottom:14px" id="plan-ops">
+    <span class="chip" data-op="evento">Evento martes 16:00 a 20:00</span><span class="chip" data-op="examen">Examen el jueves</span>
+    <span class="chip" data-op="pasantia">Sin pasantía</span><span class="chip" data-op="sabado">Compromiso sábado 9:00 a 13:00</span>
+    <button class="btn" id="plan-ir">Organizar</button>
+  </div>
+  <div class="tarjeta"><div class="leyenda" id="plan-ley"></div><div class="semana" id="plan-semana" style="margin-top:10px"></div></div>
+  <div class="r2" style="margin-top:18px"><div class="tarjeta"><h3>Decisiones paso a paso</h3><div id="plan-pasos" class="pasos"></div></div>
+    <div class="tarjeta"><h3>Resumen</h3><div id="plan-res"></div></div></div>
+</section>
+
+<section class="seccion" id="resultados">
+  <div class="cab-seccion"><div class="etiqueta">Evaluación fuera de muestra</div><h2>Resultados y defensa del ganador</h2></div>
+  <div class="tarjeta destacado" id="ganador"></div>
+  <div class="r2" style="margin-top:18px">
+    <div class="tarjeta"><h3>Retorno semanal en 300 personas nunca vistas</h3><div class="graf alto" id="g-res-ret"></div></div>
+    <div class="tarjeta"><h3>Lo que cuesta molestar</h3><div class="graf alto" id="g-res-mt"></div></div>
+    <div class="tarjeta"><h3>Planificador frente a agendas comunes</h3><div class="graf" id="g-res-plan"></div></div>
+    <div class="tarjeta"><h3>Pruebas estadísticas</h3><div id="pruebas" style="max-height:300px;overflow:auto"></div></div>
+  </div>
+</section>
+
+<section class="seccion" id="conclusiones">
+  <div class="cab-seccion"><div class="etiqueta">Cierre</div><h2>Conclusiones y hallazgos</h2>
+    <p class="suave">Cada conclusión viene con la evidencia que la sostiene. Haz clic en una tarjeta para ver la figura de la fase de donde sale.</p></div>
+  <div class="r3" id="concl"></div>
+  <div class="tarjeta" style="margin-top:18px">
+    <div class="fila entre"><div><div class="etiqueta">Interactivo</div><h3 style="margin:.2rem 0">¿Por qué ganó el coach que ganó? Tres pasos</h3></div>
+      <div class="fila" id="porque-pasos"><span class="chip on" data-pq="0">1. Retorno</span><span class="chip" data-pq="1">2. ¿Es significativo?</span><span class="chip" data-pq="2">3. Desempate por molestia</span></div></div>
+    <div class="r2" style="margin-top:10px"><div class="graf alto" id="g-porque"></div><div id="porque-txt" style="align-self:center"></div></div>
+  </div>
+  <div class="r2" style="margin-top:18px">
+    <div class="tarjeta"><div class="etiqueta">Interactivo</div><h3 style="margin:.2rem 0">Matriz de valores p entre políticas</h3>
+      <p class="mini suave">Wilcoxon pareado sobre las mismas 300 personas: entre algoritmos se promedian sus 3 semillas, contra una referencia se usa la mejor semilla, igual que en la fase 8. Verde: la fila gana con diferencia significativa. Rosa: pierde. Haz clic en una celda para compararlas abajo.</p><div class="graf alto" id="g-matriz"></div></div>
+    <div class="tarjeta"><div class="etiqueta">Interactivo</div><h3 style="margin:.2rem 0">Comparador persona por persona</h3>
+      <div class="fila" style="margin:8px 0"><select id="cmp-a" style="width:auto"></select><span class="mini suave">contra</span><select id="cmp-b" style="width:auto"></select></div>
+      <div class="r4" id="cmp-kpis" style="gap:8px"></div><div class="graf" id="g-cmp"></div></div>
+  </div>
+  <div class="tarjeta" style="margin-top:18px"><h3>Hallazgos por fase</h3><div id="hallazgos" class="hallazgos"></div></div>
+</section>
+
+<section class="seccion" id="bitacora">
+  <div class="cab-seccion"><div class="etiqueta">Trazabilidad</div><h2>Bitácora del proyecto</h2>
+    <p class="suave">Cada paso, métrica, imagen y archivo generado, con su corrida. <a href="/bitacora/bitacora_maestra.xlsx">Descargar la bitácora en Excel</a></p></div>
+  <div class="r4" id="bit-kpis" style="margin-bottom:18px"></div>
+  <div class="tarjeta">
+    <div class="fila" style="margin-bottom:12px"><input id="bit-buscar" placeholder="Buscar en la bitácora" style="max-width:320px"><select id="bit-fase" style="width:auto"></select><div class="fila" id="bit-tipos"></div></div>
+    <div style="max-height:560px;overflow:auto"><table class="tabla" id="bit-tabla"></table></div>
+  </div>
+</section>
+<footer class="pie suave mini">Bloom · Proyecto de Machine Learning · UMSA Informática · Todos los datos de personas usados para entrenar y evaluar son simulados.</footer>
+
+<div class="lightbox" id="lightbox"><button class="icono-btn cerrar" id="lb-cerrar"></button><button class="icono-btn nav ant" id="lb-ant"></button><button class="icono-btn nav sig" id="lb-sig"></button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-txt"></figcaption></figure></div>
+
+<script src="/web/vendor/gsap.min.js"></script>
+<script src="/web/vendor/echarts.min.js"></script>
+<script src="/web/js/comun.js"></script>
+<script src="/web/js/demos.js"></script>
+<script src="/web/js/proceso.js"></script>
+</body>
+</html>

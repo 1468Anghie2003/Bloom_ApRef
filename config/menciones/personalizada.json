@@ -1,0 +1,164 @@
+{
+ "id": "personalizada",
+ "nombre": "Otra mencion, malla personalizada",
+ "carrera": "Licenciatura en Informatica, UMSA",
+ "verificada": false,
+ "nota": "Plantilla para otras menciones. Los semestres 1 a 3 son el tronco comun que figura en el plan de IA y Ciencias de Datos; desde el cuarto semestre cada persona agrega sus materias desde la app o editando este archivo.",
+ "materias": [
+  {
+   "semestre": 1,
+   "sigla": "INF-111",
+   "nombre": "Programacion I",
+   "prerrequisitos": [],
+   "area": "programacion"
+  },
+  {
+   "semestre": 1,
+   "sigla": "INF-112",
+   "nombre": "Fundamentos digitales",
+   "prerrequisitos": [],
+   "area": "general"
+  },
+  {
+   "semestre": 1,
+   "sigla": "INF-113",
+   "nombre": "Programacion web I",
+   "prerrequisitos": [],
+   "area": "programacion"
+  },
+  {
+   "semestre": 1,
+   "sigla": "INF-114",
+   "nombre": "Algebra",
+   "prerrequisitos": [],
+   "area": "matematica"
+  },
+  {
+   "semestre": 1,
+   "sigla": "INF-115",
+   "nombre": "Calculo I",
+   "prerrequisitos": [],
+   "area": "matematica"
+  },
+  {
+   "semestre": 1,
+   "sigla": "INF-117",
+   "nombre": "Matematica discreta",
+   "prerrequisitos": [],
+   "area": "matematica"
+  },
+  {
+   "semestre": 2,
+   "sigla": "INF-121",
+   "nombre": "Programacion II",
+   "prerrequisitos": [
+    "INF-111"
+   ],
+   "area": "programacion"
+  },
+  {
+   "semestre": 2,
+   "sigla": "INF-122",
+   "nombre": "Programacion web II",
+   "prerrequisitos": [
+    "INF-113"
+   ],
+   "area": "programacion"
+  },
+  {
+   "semestre": 2,
+   "sigla": "INF-123",
+   "nombre": "Electronica general I",
+   "prerrequisitos": [
+    "INF-112"
+   ],
+   "area": "general"
+  },
+  {
+   "semestre": 2,
+   "sigla": "INF-124",
+   "nombre": "Estadistica I",
+   "prerrequisitos": [
+    "INF-114",
+    "INF-117"
+   ],
+   "area": "estadistica"
+  },
+  {
+   "semestre": 2,
+   "sigla": "INF-125",
+   "nombre": "Algebra lineal",
+   "prerrequisitos": [
+    "INF-114"
+   ],
+   "area": "matematica"
+  },
+  {
+   "semestre": 2,
+   "sigla": "INF-126",
+   "nombre": "Calculo II",
+   "prerrequisitos": [
+    "INF-115"
+   ],
+   "area": "matematica"
+  },
+  {
+   "semestre": 3,
+   "sigla": "INF-131",
+   "nombre": "Programacion III",
+   "prerrequisitos": [
+    "INF-121"
+   ],
+   "area": "programacion"
+  },
+  {
+   "semestre": 3,
+   "sigla": "INF-132",
+   "nombre": "Base de datos I",
+   "prerrequisitos": [
+    "INF-121",
+    "INF-122"
+   ],
+   "area": "datos"
+  },
+  {
+   "semestre": 3,
+   "sigla": "INF-133",
+   "nombre": "Programacion web III",
+   "prerrequisitos": [
+    "INF-111",
+    "INF-122"
+   ],
+   "area": "programacion"
+  },
+  {
+   "semestre": 3,
+   "sigla": "INF-134",
+   "nombre": "Estadistica II",
+   "prerrequisitos": [
+    "INF-124"
+   ],
+   "area": "estadistica"
+  },
+  {
+   "semestre": 3,
+   "sigla": "DAT-135",
+   "nombre": "Calculo III",
+   "prerrequisitos": [
+    "INF-126"
+   ],
+   "area": "matematica"
+  },
+  {
+   "semestre": 3,
+   "sigla": "TRA-136",
+   "nombre": "Metodologia de la investigacion",
+   "prerrequisitos": [
+    "INF-124",
+    "INF-125"
+   ],
+   "area": "general"
+  }
+ ],
+ "electivas": []
+}

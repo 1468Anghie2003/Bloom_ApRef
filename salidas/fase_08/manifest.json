@@ -1,0 +1,168 @@
+{
+ "numero": 8,
+ "codigo": "F08",
+ "nombre": "Evaluacion y seleccion del coach",
+ "objetivo": "Medir cada algoritmo en personas nunca vistas, compararlo con politicas simples y elegir el modelo con una regla fijada de antemano.",
+ "teoria": "Evaluacion fuera de muestra con prueba de Wilcoxon pareada por persona, Welch entre semillas e intervalos bootstrap.",
+ "entradas": [
+  "modelos/coach/q_*.npy"
+ ],
+ "salidas": [
+  "evaluacion_por_persona.csv",
+  "resumen_politicas.csv",
+  "pruebas.csv",
+  "modelos/coach/q_coach_final.npz",
+  "modelos/registro_modelos.json"
+ ],
+ "modelos": [
+  "Q-learning",
+  "SARSA",
+  "Expected SARSA",
+  "Dyna-Q",
+  "Reglas fijas",
+  "Reglas con bandido",
+  "Azar",
+  "Silencio"
+ ],
+ "script": "pipeline/fase_08_evaluacion_coach.py",
+ "resumen": "Gana Q-learning: tiene el mayor retorno medio y tambien menos Mas tarde que Expected SARSA (p = 0.497). Supera a las reglas fijas en 11.78 puntos por semana (p = 1.9e-17).",
+ "hallazgos": [
+  "El agente mejora a 70 % de las personas frente a una app de recordatorios fijos.",
+  "La ventaja crece en personas que se cansan rapido de los avisos.",
+  "Q-learning, SARSA y Expected SARSA quedan muy cerca entre si; Dyna-Q queda atras y cuesta mas."
+ ],
+ "imagenes": [
+  {
+   "codigo": "F08-01",
+   "archivo": "F08_01_boxplot_retorno.png",
+   "titulo": "Retorno por persona de prueba",
+   "explicacion": "Cada caja resume las personas de prueba. Los cuatro algoritmos de RL superan a la app de reglas fijas, al azar y al silencio.",
+   "principal": true
+  },
+  {
+   "codigo": "F08-02",
+   "archivo": "F08_02_habitos.png",
+   "titulo": "Metricas de habitos por politica",
+   "explicacion": "Las reglas con bandido logran mas minutos de estudio porque insisten siempre, pero las reglas provocan entre 1.5 y 2.4 veces mas Mas tarde. El agente logra mas tareas y mejor sueno molestando menos.",
+   "principal": false
+  },
+  {
+   "codigo": "F08-03",
+   "archivo": "F08_03_intervalos.png",
+   "titulo": "Intervalos de confianza",
+   "explicacion": "Si los intervalos no se cruzan, la diferencia es robusta. Los de RL estan separados de las reglas fijas.",
+   "principal": false
+  },
+  {
+   "codigo": "F08-04",
+   "archivo": "F08_04_mejora_por_persona.png",
+   "titulo": "Distribucion de la mejora frente a reglas",
+   "explicacion": "La prueba de Wilcoxon compara a la misma persona con ambas politicas. La mayoria gana con el agente.",
+   "principal": true
+  },
+  {
+   "codigo": "F08-05",
+   "archivo": "F08_05_quien_gana.png",
+   "titulo": "Mejora segun la sensibilidad a la fatiga",
+   "explicacion": "Las personas que se cansan rapido de los avisos son las que mas ganan: el agente aprende a callar, la regla fija no.",
+   "principal": false
+  },
+  {
+   "codigo": "F08-06",
+   "archivo": "F08_06_radar.png",
+   "titulo": "Radar de metricas normalizadas",
+   "explicacion": "El ganador cubre el area mas pareja: buen retorno, sueno, tareas y poca molestia. Las reglas solo destacan en minutos de estudio.",
+   "principal": true
+  },
+  {
+   "codigo": "F08-07",
+   "archivo": "F08_07_grupo_perfil_real.png",
+   "titulo": "Perfil estimado de la usuaria, 30 semanas",
+   "explicacion": "Con el perfil estimado de sus respuestas el agente y las reglas quedan parejos en retorno, pero el agente provoca casi la mitad de Mas tarde. La adaptacion en vivo de la fase 10 ajusta la politica a la persona real.",
+   "principal": false
+  },
+  {
+   "codigo": "F08-08",
+   "archivo": "F08_08_grupo_desplazadas.png",
+   "titulo": "Personas distintas a las del entrenamiento",
+   "explicacion": "Noctambulas, prefieren tono firme y se cansan rapido. Aqui la ventaja del aprendizaje es mayor porque la regla fija no se adapta.",
+   "principal": false
+  },
+  {
+   "codigo": "F08-09",
+   "archivo": "F08_09_estabilidad_semillas.png",
+   "titulo": "Resultado de cada semilla",
+   "explicacion": "Cada punto es un entrenamiento independiente. Poca dispersion indica que el resultado no depende de la suerte.",
+   "principal": false
+  },
+  {
+   "codigo": "F08-10",
+   "archivo": "F08_10_matriz_p.png",
+   "titulo": "Significancia entre algoritmos",
+   "explicacion": "Valores mayores a 0.05 indican que la diferencia entre dos algoritmos no es concluyente con estas semillas.",
+   "principal": false
+  },
+  {
+   "codigo": "F08-11",
+   "archivo": "F08_11_tabla_decision.png",
+   "titulo": "Tabla de decision del algoritmo",
+   "explicacion": "Resume los criterios con los que se elige el modelo. La regla de seleccion se fijo antes de ver los resultados.",
+   "principal": true
+  }
+ ],
+ "metricas": [
+  {
+   "nombre": "ganador_retorno",
+   "valor": 47.113,
+   "unidad": "",
+   "interpretacion": "Retorno semanal medio de Q-learning en personas nuevas"
+  },
+  {
+   "nombre": "mejora_vs_reglas",
+   "valor": 11.784,
+   "unidad": "",
+   "interpretacion": "Puntos de retorno por semana sobre una app de recordatorios fijos"
+  },
+  {
+   "nombre": "p_vs_reglas",
+   "valor": 1.8998977067928917e-17,
+   "unidad": "",
+   "interpretacion": "Valor p de Wilcoxon contra reglas fijas"
+  },
+  {
+   "nombre": "pct_personas_mejor",
+   "valor": 70.0,
+   "unidad": "%",
+   "interpretacion": "Personas de prueba en las que el ganador supera a las reglas fijas"
+  }
+ ],
+ "archivos": [
+  {
+   "archivo": "salidas/fase_08/datos/evaluacion_por_persona.csv",
+   "descripcion": "Resultado de cada politica en cada persona de prueba"
+  },
+  {
+   "archivo": "salidas/fase_08/datos/pruebas.csv",
+   "descripcion": "Pruebas estadisticas"
+  },
+  {
+   "archivo": "salidas/fase_08/datos/evaluacion_grupos_especiales.csv",
+   "descripcion": "Perfil real estimado y personas distintas a las del entrenamiento"
+  },
+  {
+   "archivo": "salidas/fase_08/datos/resumen_politicas.csv",
+   "descripcion": "Promedios por politica con intervalo bootstrap del 95 %"
+  },
+  {
+   "archivo": "modelos/registro_modelos.json",
+   "descripcion": "Registro de modelos en produccion con su corrida, metricas y huella"
+  }
+ ],
+ "duracion_s": 7.12,
+ "corrida": "C20261130_105901_dbe5",
+ "fecha": "2026-11-30T11:05:48",
+ "entorno": {
+  "python": "3.13.18",
+  "sistema": "Linux"
+ }
+}

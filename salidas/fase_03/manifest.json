@@ -1,0 +1,135 @@
+{
+ "numero": 3,
+ "codigo": "F03",
+ "nombre": "Oferta academica y combinaciones de inscripcion",
+ "objetivo": "Limpiar la oferta y generar todas las combinaciones de horario validas con su puntaje y planes B.",
+ "teoria": "Optimizacion combinatoria con restricciones duras y blandas. Las duras eliminan opciones, las blandas las ordenan.",
+ "entradas": [
+  "salidas/fase_02/datos/oferta_materias.csv",
+  "datos_fuente/ofertas/oferta_2-2026.json",
+  "config/perfil_base.json"
+ ],
+ "salidas": [
+  "calidad_datos.csv",
+  "combinaciones.csv",
+  "planes_b.json"
+ ],
+ "modelos": [
+  "Busqueda exhaustiva con poda por choques",
+  "Funcion de puntaje por reglas",
+  "Aprendizaje de preferencias por pares"
+ ],
+ "script": "pipeline/fase_03_oferta_y_combinaciones.py",
+ "resumen": "6 de 6 combinaciones son validas. La recomendada suma -27.0 puntos y cada materia con varios paralelos tiene plan B.",
+ "hallazgos": [
+  "La busqueda exhaustiva es suficiente porque el espacio es pequeno: el problema real es la falta de tiempo en el sorteo, no el calculo.",
+  "El docente casi nunca esta en el PDF, por eso la preferencia es un boton opcional y no una regla."
+ ],
+ "imagenes": [
+  {
+   "codigo": "F03-01",
+   "archivo": "F03_01_horas_por_materia.png",
+   "titulo": "Horas semanales por materia",
+   "explicacion": "Cada materia pide entre 4 y 6 horas semanales. Es lo que el combinador debe encajar en la semana sin tocar el ingles.",
+   "principal": false
+  },
+  {
+   "codigo": "F03-02",
+   "archivo": "F03_02_matriz_choques.png",
+   "titulo": "Matriz de choques entre materias",
+   "explicacion": "Valor 1 significa que todas las combinaciones de paralelos de ese par chocan. Esta matriz explica por que algunas combinaciones desaparecen antes de puntuar.",
+   "principal": true
+  },
+  {
+   "codigo": "F03-03",
+   "archivo": "F03_03_espacio_busqueda.png",
+   "titulo": "Del total de combinaciones a la recomendada",
+   "explicacion": "La busqueda es exhaustiva: revisa todas las combinaciones, descarta las que chocan y ordena las demas. Con 5 o 6 materias toma menos de un segundo.",
+   "principal": false
+  },
+  {
+   "codigo": "F03-04",
+   "archivo": "F03_04_distribucion_puntajes.png",
+   "titulo": "Distribucion de puntajes",
+   "explicacion": "La recomendada es la de mayor puntaje. El puntaje resume las reglas: puentes, dias que se quieren evitar, clases a las 8:00 y docente preferido.",
+   "principal": false
+  },
+  {
+   "codigo": "F03-05",
+   "archivo": "F03_05_desglose_puntaje.png",
+   "titulo": "Componentes del puntaje",
+   "explicacion": "Muestra que regla suma o resta en cada opcion. Asi la recomendacion es explicable y no una caja negra.",
+   "principal": false
+  },
+  {
+   "codigo": "F03-06",
+   "archivo": "F03_06_semana_recomendada.png",
+   "titulo": "Semana de la opcion recomendada",
+   "explicacion": "Las clases elegidas se encajan con la pasantia, el trabajo y el ingles. La vista es la misma que la app muestra el dia del sorteo.",
+   "principal": true
+  },
+  {
+   "codigo": "F03-07",
+   "archivo": "F03_07_costo_plan_b.png",
+   "titulo": "Costo de cada plan B",
+   "explicacion": "Si el paralelo elegido se llena, el plan B ya esta calculado. La barra muestra cuanto empeora la semana con la segunda opcion.",
+   "principal": false
+  },
+  {
+   "codigo": "F03-08",
+   "archivo": "F03_08_escenarios.png",
+   "titulo": "Escenarios de preferencia",
+   "explicacion": "Sin pasantia la semana se libera y el puntaje sube. Marcar un docente preferido cambia el orden de las opciones pero nunca habilita choques.",
+   "principal": false
+  },
+  {
+   "codigo": "F03-09",
+   "archivo": "F03_09_sensibilidad_reglas.png",
+   "titulo": "Sensibilidad de la recomendacion a cada regla",
+   "explicacion": "Identifica que reglas deciden la recomendacion en este semestre. Las que no la cambian estan cubiertas por otras restricciones.",
+   "principal": false
+  },
+  {
+   "codigo": "F03-10",
+   "archivo": "F03_10_calidad_datos.png",
+   "titulo": "Valores vacios por campo",
+   "explicacion": "El unico campo con muchos vacios es docente. Todos los campos que necesita el combinador estan completos.",
+   "principal": false
+  }
+ ],
+ "metricas": [
+  {
+   "nombre": "combinaciones_posibles",
+   "valor": 6.0,
+   "unidad": "",
+   "interpretacion": "Producto de paralelos de las materias elegidas"
+  },
+  {
+   "nombre": "combinaciones_validas",
+   "valor": 6.0,
+   "unidad": "",
+   "interpretacion": "Combinaciones sin choques entre clases. El ingles virtual no cuenta como choque"
+  }
+ ],
+ "archivos": [
+  {
+   "archivo": "salidas/fase_03/datos/calidad_datos.csv",
+   "descripcion": "Porcentaje de valores vacios por campo"
+  },
+  {
+   "archivo": "salidas/fase_03/datos/combinaciones.csv",
+   "descripcion": "Todas las combinaciones validas ordenadas por puntaje"
+  },
+  {
+   "archivo": "salidas/fase_03/datos/planes_b.json",
+   "descripcion": "Opcion recomendada y plan B por cada materia con varios paralelos"
+  }
+ ],
+ "duracion_s": 1.16,
+ "corrida": "C20261130_143718_dcef",
+ "fecha": "2026-11-30T14:37:19",
+ "entorno": {
+  "python": "3.13.18",
+  "sistema": "Linux"
+ }
+}

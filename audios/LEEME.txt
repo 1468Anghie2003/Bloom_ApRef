@@ -1,0 +1,20 @@
+SONIDOS DE BLOOM
+
+La app trae sonidos sencillos generados para que funcione desde el primer dia.
+Para usar tus propios sonidos, reemplaza estos archivos por mp3 con el MISMO nombre.
+
+Archivo               Duracion sugerida   Cuando suena
+alarma_manana.mp3     60 segundos         Alarma para despertar, 05:30 entre semana y 06:00 el fin de semana
+alarma_sorteo.mp3     15 segundos         15 minutos antes del sorteo y en el momento del sorteo
+aviso_suave.mp3       3 segundos          Avisos del coach con tono suave
+aviso_animado.mp3     3 segundos          Avisos del coach con tono animado
+aviso_firme.mp3       3 segundos          Avisos del coach con tono firme
+aviso_dormir.mp3      6 segundos          30 minutos antes de la hora de dormir
+logro.mp3             2 segundos          Al marcar una casilla o cumplir un aviso
+
+Total: 7 archivos.
+
+Consejos
+1. Usa solo letras minusculas y guion bajo, como en la tabla.
+2. Si un mp3 dura mas, la app lo corta: 60 s la alarma, 16 s el sorteo y 8 s los avisos.
+3. Despues de cambiar un sonido no hace falta reiniciar nada.

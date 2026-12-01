@@ -1,0 +1,135 @@
+{
+ "numero": 4,
+ "codigo": "F04",
+ "nombre": "Malla, prerrequisitos y ruta de avance",
+ "objetivo": "Modelar la malla como grafo dirigido para recomendar materias y estimar cuanto falta para titularse.",
+ "teoria": "Un grafo dirigido aciclico permite ordenar materias topologicamente; la ruta critica marca el minimo de semestres.",
+ "entradas": [
+  "config/menciones/ia_ciencia_datos.json",
+  "Materias aprobadas del usuario"
+ ],
+ "salidas": [
+  "estado_malla.csv",
+  "recomendacion.csv",
+  "ruta_minima.csv"
+ ],
+ "modelos": [
+  "Grafo dirigido aciclico",
+  "Profundidad por busqueda en profundidad",
+  "Planificacion codiciosa por niveles"
+ ],
+ "script": "pipeline/fase_04_malla_y_prerrequisitos.py",
+ "resumen": "Avance 51.1 %. Recomendadas: DAT-264, DAT-263, DAT-251, DAT-242, DAT-262, TRA-256. Ruta minima de 5 semestres.",
+ "hallazgos": [
+  "La materia con mas profundidad pendiente es INF-114.",
+  "Con 6 materias por semestre la titulacion minima es en 5 semestres, contando el que cursa.",
+  "Despues de cierto numero de materias por semestre no se gana tiempo por la cadena de prerrequisitos."
+ ],
+ "imagenes": [
+  {
+   "codigo": "F04-01",
+   "archivo": "F04_01_grafo_malla.png",
+   "titulo": "Grafo de la malla coloreado por estado",
+   "explicacion": "Verde aprobada, lila en curso, borgona disponible, gris bloqueada. Cada flecha va del prerrequisito a la materia que habilita. Esta misma vista es interactiva en la app.",
+   "principal": true
+  },
+  {
+   "codigo": "F04-02",
+   "archivo": "F04_02_profundidad.png",
+   "titulo": "Profundidad de cada materia",
+   "explicacion": "Mientras mas larga la cadena que cuelga de una materia, mas semestres atrasa reprobarla o postergarla. Es el criterio principal de la recomendacion.",
+   "principal": false
+  },
+  {
+   "codigo": "F04-03",
+   "archivo": "F04_03_grado_salida.png",
+   "titulo": "Grado de salida en el grafo",
+   "explicacion": "Cuenta cuantas materias se habilitan directamente al aprobar cada una. Complementa a la profundidad.",
+   "principal": false
+  },
+  {
+   "codigo": "F04-04",
+   "archivo": "F04_04_avance_semestre.png",
+   "titulo": "Avance por semestre",
+   "explicacion": "La usuaria cursa materias de varios semestres a la vez. El grafico muestra donde estan los huecos que atrasan la titulacion.",
+   "principal": false
+  },
+  {
+   "codigo": "F04-05",
+   "archivo": "F04_05_avance_area.png",
+   "titulo": "Avance por area",
+   "explicacion": "Las areas de estadistica e inteligencia artificial son prioridad de la usuaria; el recomendador les da puntos extra.",
+   "principal": false
+  },
+  {
+   "codigo": "F04-06",
+   "archivo": "F04_06_recomendacion.png",
+   "titulo": "Ranking de materias para el proximo semestre",
+   "explicacion": "Supone que aprueba lo que cursa ahora. Borgona son las seis recomendadas. El puntaje combina profundidad, cuantas habilita, semestre y prioridades.",
+   "principal": true
+  },
+  {
+   "codigo": "F04-07",
+   "archivo": "F04_07_ruta_minima.png",
+   "titulo": "Ruta minima a la titulacion",
+   "explicacion": "Plan codicioso por niveles del grafo. No es un horario: es el orden de materias que respeta los prerrequisitos y minimiza semestres.",
+   "principal": false
+  },
+  {
+   "codigo": "F04-08",
+   "archivo": "F04_08_sensibilidad_carga.png",
+   "titulo": "Semestres restantes segun materias por semestre",
+   "explicacion": "A partir de cierto numero de materias no se gana tiempo: los prerrequisitos en cadena ponen un piso. Ese piso es la ruta critica.",
+   "principal": false
+  },
+  {
+   "codigo": "F04-09",
+   "archivo": "F04_09_simulacion_aprobar.png",
+   "titulo": "Simulacion de aprobacion",
+   "explicacion": "Es la misma logica del mapa interactivo de la app: al marcar una materia como aprobada se recalcula que se desbloquea.",
+   "principal": false
+  },
+  {
+   "codigo": "F04-10",
+   "archivo": "F04_10_matriz_adyacencia.png",
+   "titulo": "Matriz de adyacencia",
+   "explicacion": "Fila prerrequisito, columna materia que habilita. Todas las marcas quedan sobre la diagonal porque el grafo es aciclico.",
+   "principal": false
+  }
+ ],
+ "metricas": [
+  {
+   "nombre": "avance_pct",
+   "valor": 51.1,
+   "unidad": "%",
+   "interpretacion": "Porcentaje de la malla aprobado"
+  },
+  {
+   "nombre": "semestres_restantes",
+   "valor": 5.0,
+   "unidad": "",
+   "interpretacion": "Semestres minimos para terminar con 6 materias por semestre, contando el actual en curso"
+  }
+ ],
+ "archivos": [
+  {
+   "archivo": "salidas/fase_04/datos/estado_malla.csv",
+   "descripcion": "Estado de cada materia"
+  },
+  {
+   "archivo": "salidas/fase_04/datos/recomendacion.csv",
+   "descripcion": "Ranking de materias para el proximo semestre"
+  },
+  {
+   "archivo": "salidas/fase_04/datos/ruta_minima.csv",
+   "descripcion": "Semestres minimos restantes tomando hasta 6 materias"
+  }
+ ],
+ "duracion_s": 1.85,
+ "corrida": "C20261130_105901_dbe5",
+ "fecha": "2026-11-30T10:59:14",
+ "entorno": {
+  "python": "3.13.18",
+  "sistema": "Linux"
+ }
+}

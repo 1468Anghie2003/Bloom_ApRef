@@ -1,0 +1,134 @@
+{
+ "numero": 2,
+ "codigo": "F02",
+ "nombre": "Extraccion de documentos academicos",
+ "objetivo": "Leer los PDF de horarios y el record academico y convertirlos en tablas limpias.",
+ "teoria": "Mineria de texto sobre documentos: extraccion estructurada por posicion y orden de dibujo de los caracteres.",
+ "entradas": [
+  "PDF de horarios del sistema (2023 y 2026)",
+  "Record academico en PDF"
+ ],
+ "salidas": [
+  "oferta_materias.csv",
+  "validacion_lector.csv",
+  "resumen_record.csv"
+ ],
+ "modelos": [
+  "Lector por capas de caracteres con pdfplumber",
+  "Expresiones regulares"
+ ],
+ "script": "pipeline/fase_02_extraccion_documentos.py",
+ "resumen": "Se extrajeron 396 bloques de 80 materias en tres gestiones.",
+ "hallazgos": [
+  "El 100 % de los bloques trae docente.",
+  "El lector por capas separa el horario del nombre del docente aunque esten encimados.",
+  "El record se procesa de forma local y solo salen siglas aprobadas."
+ ],
+ "imagenes": [
+  {
+   "codigo": "F02-01",
+   "archivo": "F02_01_materias_por_gestion.png",
+   "titulo": "Materias extraidas por gestion",
+   "explicacion": "El PDF de 2023 es el horario completo de la carrera con el plan anterior. Los de 2026 son la oferta filtrada para la usuaria. El lector funciona con ambos formatos.",
+   "principal": true
+  },
+  {
+   "codigo": "F02-02",
+   "archivo": "F02_02_paralelos_por_materia.png",
+   "titulo": "Distribucion de paralelos por materia",
+   "explicacion": "La mayoria de las materias tiene un solo paralelo. Solo en las que tienen dos o mas existe la eleccion de docente y por eso el sistema pregunta por preferencia solo en esas.",
+   "principal": false
+  },
+  {
+   "codigo": "F02-03",
+   "archivo": "F02_03_docente_informado.png",
+   "titulo": "Porcentaje de bloques con docente informado",
+   "explicacion": "Confirma lo que conto la usuaria: el docente casi nunca figura. El combinador de horarios no puede depender de el y lo trata como preferencia opcional.",
+   "principal": false
+  },
+  {
+   "codigo": "F02-04",
+   "archivo": "F02_04_ocupacion_2026.png",
+   "titulo": "Mapa de calor de clases 2026",
+   "explicacion": "Muestra en que horas se concentra la oferta. Las clases se juntan en la manana y en la tarde; los sabados casi no hay oferta.",
+   "principal": false
+  },
+  {
+   "codigo": "F02-05",
+   "archivo": "F02_05_ocupacion_2023.png",
+   "titulo": "Mapa de calor de clases 2023",
+   "explicacion": "Muestra en que horas se concentra la oferta. Las clases se juntan en la manana y en la tarde; los sabados casi no hay oferta.",
+   "principal": false
+  },
+  {
+   "codigo": "F02-06",
+   "archivo": "F02_06_hora_inicio.png",
+   "titulo": "Distribucion de la hora de inicio",
+   "explicacion": "Hay picos a las 8:00 y a media tarde. La regla de evitar clases a las 8:00 solo se puede cumplir cuando la materia tiene otro paralelo.",
+   "principal": false
+  },
+  {
+   "codigo": "F02-07",
+   "archivo": "F02_07_duracion_bloques.png",
+   "titulo": "Duracion de los bloques",
+   "explicacion": "Casi todos los bloques duran 2 horas. Esto fija la granularidad que usa el combinador para medir puentes entre clases.",
+   "principal": false
+  },
+  {
+   "codigo": "F02-08",
+   "archivo": "F02_08_record_por_semestre.png",
+   "titulo": "Materias aprobadas por semestre segun el record",
+   "explicacion": "Se leyo el record sin guardar datos personales. Las materias aprobadas alimentan el mapa de prerrequisitos de la fase 04.",
+   "principal": false
+  },
+  {
+   "codigo": "F02-09",
+   "archivo": "F02_09_validacion_lector.png",
+   "titulo": "Validacion del lector",
+   "explicacion": "Porcentaje de materias en las que todos los paralelos quedaron con dia, hora y aula. Las que fallan son materias sin horario publicado en el PDF.",
+   "principal": false
+  },
+  {
+   "codigo": "F02-10",
+   "archivo": "F02_10_aulas_frecuentes.png",
+   "titulo": "Aulas mas frecuentes",
+   "explicacion": "Dato de contexto extraido del mismo PDF. Sirve para mostrar el aula en la tarjeta de cada opcion de horario.",
+   "principal": false
+  }
+ ],
+ "metricas": [
+  {
+   "nombre": "bloques_extraidos",
+   "valor": 396.0,
+   "unidad": "",
+   "interpretacion": "Bloques horarios extraidos de los tres PDF"
+  },
+  {
+   "nombre": "materias_validas_pct",
+   "valor": 97.8,
+   "unidad": "%",
+   "interpretacion": "Porcentaje de materias con todos sus paralelos con horario"
+  }
+ ],
+ "archivos": [
+  {
+   "archivo": "salidas/fase_02/datos/oferta_materias.csv",
+   "descripcion": "Una fila por materia, paralelo, dia y bloque horario"
+  },
+  {
+   "archivo": "salidas/fase_02/datos/validacion_lector.csv",
+   "descripcion": "Control de calidad del lector por materia"
+  },
+  {
+   "archivo": "salidas/fase_02/datos/resumen_record.csv",
+   "descripcion": "Materias aprobadas por semestre de la malla, sin datos personales"
+  }
+ ],
+ "duracion_s": 2.02,
+ "corrida": "C20261130_105901_dbe5",
+ "fecha": "2026-11-30T10:59:08",
+ "entorno": {
+  "python": "3.13.18",
+  "sistema": "Linux"
+ }
+}

@@ -1,0 +1,649 @@
+{
+ "recomendada": {
+  "puntaje": -27.0,
+  "puntaje_100": 73,
+  "desglose": {
+   "hora_choque": -14.0,
+   "temprano": -2.0,
+   "hora_muerta": -4.0,
+   "viernes": -3.0,
+   "dia_en_la_u": -10.0,
+   "docente_preferido": 6.0
+  },
+  "cuentas": {
+   "hora_choque": 3.5,
+   "temprano": 4,
+   "hora_muerta": 2.0,
+   "viernes": 1,
+   "dia_en_la_u": 5,
+   "docente_preferido": 1
+  },
+  "explicacion": [
+   {
+    "clave": "hora_choque",
+    "texto": "horas que chocan con pasantia o trabajo",
+    "cantidad": 3.5,
+    "puntos": -14.0
+   },
+   {
+    "clave": "temprano",
+    "texto": "dias que empiezas antes de las 9",
+    "cantidad": 4,
+    "puntos": -2.0
+   },
+   {
+    "clave": "hora_muerta",
+    "texto": "horas muertas entre clases",
+    "cantidad": 2.0,
+    "puntos": -4.0
+   },
+   {
+    "clave": "viernes",
+    "texto": "clases el viernes",
+    "cantidad": 1,
+    "puntos": -3.0
+   },
+   {
+    "clave": "dia_en_la_u",
+    "texto": "dias que vas a la U",
+    "cantidad": 5,
+    "puntos": -10.0
+   },
+   {
+    "clave": "docente_preferido",
+    "texto": "docentes preferidos",
+    "cantidad": 1,
+    "puntos": 6.0
+   }
+  ],
+  "semana": {
+   "LUNES": [
+    [
+     "DAT-135",
+     "08:00",
+     "10:00"
+    ],
+    [
+     "DAT-253",
+     "10:00",
+     "12:00"
+    ]
+   ],
+   "MARTES": [
+    [
+     "DAT-255",
+     "08:00",
+     "10:00"
+    ],
+    [
+     "INF-244",
+     "10:00",
+     "12:00"
+    ]
+   ],
+   "MIERCOLES": [
+    [
+     "DAT-135",
+     "08:00",
+     "10:00"
+    ],
+    [
+     "DAT-253",
+     "10:00",
+     "12:00"
+    ]
+   ],
+   "JUEVES": [
+    [
+     "DAT-255",
+     "08:00",
+     "10:00"
+    ],
+    [
+     "INF-244",
+     "10:00",
+     "12:00"
+    ]
+   ],
+   "VIERNES": [
+    [
+     "DAT-135",
+     "12:00",
+     "14:00"
+    ],
+    [
+     "INF-244",
+     "16:00",
+     "18:00"
+    ]
+   ],
+   "SABADO": []
+  },
+  "sesiones": [
+   {
+    "sigla": "DAT-135",
+    "materia": "CALCULO III",
+    "paralelo": "A",
+    "docente": "OSCAR BOBARIN FLORES",
+    "dia": "LUNES",
+    "ini": "08:00",
+    "fin": "10:00",
+    "aula": "AULA 04-02-09 (EDIF. ANTIGUO)",
+    "extra": false
+   },
+   {
+    "sigla": "DAT-135",
+    "materia": "CALCULO III",
+    "paralelo": "A",
+    "docente": "OSCAR BOBARIN FLORES",
+    "dia": "MIERCOLES",
+    "ini": "08:00",
+    "fin": "10:00",
+    "aula": "AULA 04-02-09 (EDIF. ANTIGUO)",
+    "extra": false
+   },
+   {
+    "sigla": "DAT-135",
+    "materia": "CALCULO III",
+    "paralelo": "A",
+    "docente": "OSCAR BOBARIN FLORES",
+    "dia": "VIERNES",
+    "ini": "12:00",
+    "fin": "14:00",
+    "aula": "P5-A5",
+    "extra": true
+   },
+   {
+    "sigla": "INF-244",
+    "materia": "BASE DE DATOS II",
+    "paralelo": "C",
+    "docente": "JOSE LUIS ZEBALLOS ABASTO",
+    "dia": "MARTES",
+    "ini": "10:00",
+    "fin": "12:00",
+    "aula": "P3-Lab1",
+    "extra": false
+   },
+   {
+    "sigla": "INF-244",
+    "materia": "BASE DE DATOS II",
+    "paralelo": "C",
+    "docente": "JOSE LUIS ZEBALLOS ABASTO",
+    "dia": "JUEVES",
+    "ini": "10:00",
+    "fin": "12:00",
+    "aula": "P3-Lab1",
+    "extra": false
+   },
+   {
+    "sigla": "INF-244",
+    "materia": "BASE DE DATOS II",
+    "paralelo": "C",
+    "docente": "JOSE LUIS ZEBALLOS ABASTO",
+    "dia": "VIERNES",
+    "ini": "16:00",
+    "fin": "18:00",
+    "aula": "P5-Lab1",
+    "extra": true
+   },
+   {
+    "sigla": "DAT-253",
+    "materia": "MINERIA DE DATOS (DATA MINING)",
+    "paralelo": "A",
+    "docente": "MENFY MORALES RIOS",
+    "dia": "LUNES",
+    "ini": "10:00",
+    "fin": "12:00",
+    "aula": "P3-Lab4",
+    "extra": false
+   },
+   {
+    "sigla": "DAT-253",
+    "materia": "MINERIA DE DATOS (DATA MINING)",
+    "paralelo": "A",
+    "docente": "MENFY MORALES RIOS",
+    "dia": "MIERCOLES",
+    "ini": "10:00",
+    "fin": "12:00",
+    "aula": "P3-Lab4",
+    "extra": false
+   },
+   {
+    "sigla": "DAT-255",
+    "materia": "APRENDIZAJE AUTOMATICO (MACHINE LEARNING)",
+    "paralelo": "A",
+    "docente": "MENFY MORALES RIOS",
+    "dia": "MARTES",
+    "ini": "08:00",
+    "fin": "10:00",
+    "aula": "LASIN 1 y LASIN 2",
+    "extra": false
+   },
+   {
+    "sigla": "DAT-255",
+    "materia": "APRENDIZAJE AUTOMATICO (MACHINE LEARNING)",
+    "paralelo": "A",
+    "docente": "MENFY MORALES RIOS",
+    "dia": "JUEVES",
+    "ini": "08:00",
+    "fin": "10:00",
+    "aula": "LASIN 1 y LASIN 2",
+    "extra": false
+   }
+  ],
+  "choques": [
+   {
+    "sigla": "DAT-135",
+    "con": "Pasantia",
+    "dia": "VIERNES",
+    "ini": "12:00",
+    "fin": "13:00"
+   },
+   {
+    "sigla": "DAT-135",
+    "con": "Pasantia",
+    "dia": "VIERNES",
+    "ini": "13:30",
+    "fin": "14:00"
+   },
+   {
+    "sigla": "INF-244",
+    "con": "Trabajo",
+    "dia": "VIERNES",
+    "ini": "16:00",
+    "fin": "18:00"
+   }
+  ],
+  "resumen": {
+   "dias_u": 5,
+   "horas_clase": 20.0,
+   "horas_choque": 3.5,
+   "horas_muertas": 2.0,
+   "viernes_libre": false,
+   "favoritos": 1,
+   "primera": "08:00",
+   "ultima": "18:00"
+  },
+  "eleccion": {
+   "DAT-135": {
+    "paralelo": "A",
+    "docente": "OSCAR BOBARIN FLORES",
+    "materia": "CALCULO III"
+   },
+   "INF-244": {
+    "paralelo": "C",
+    "docente": "JOSE LUIS ZEBALLOS ABASTO",
+    "materia": "BASE DE DATOS II"
+   },
+   "DAT-253": {
+    "paralelo": "A",
+    "docente": "MENFY MORALES RIOS",
+    "materia": "MINERIA DE DATOS (DATA MINING)"
+   },
+   "DAT-255": {
+    "paralelo": "A",
+    "docente": "MENFY MORALES RIOS",
+    "materia": "APRENDIZAJE AUTOMATICO (MACHINE LEARNING)"
+   }
+  },
+  "perspectivas": [
+   "Recomendada",
+   "Menos choques con pasantia y trabajo",
+   "Mas docentes preferidos"
+  ]
+ },
+ "planes_b": {
+  "DAT-135": {
+   "puntaje": -34.0,
+   "puntaje_100": 66,
+   "desglose": {
+    "hora_choque": -24.0,
+    "puente_largo": -2.0,
+    "temprano": -1.0,
+    "viernes": -3.0,
+    "dia_en_la_u": -10.0,
+    "docente_preferido": 6.0
+   },
+   "cuentas": {
+    "hora_choque": 6.0,
+    "puente_largo": 2,
+    "temprano": 2,
+    "viernes": 1,
+    "dia_en_la_u": 5,
+    "docente_preferido": 1
+   },
+   "explicacion": [
+    {
+     "clave": "hora_choque",
+     "texto": "horas que chocan con pasantia o trabajo",
+     "cantidad": 6.0,
+     "puntos": -24.0
+    },
+    {
+     "clave": "puente_largo",
+     "texto": "puentes largos para volver al trabajo",
+     "cantidad": 2,
+     "puntos": -2.0
+    },
+    {
+     "clave": "temprano",
+     "texto": "dias que empiezas antes de las 9",
+     "cantidad": 2,
+     "puntos": -1.0
+    },
+    {
+     "clave": "viernes",
+     "texto": "clases el viernes",
+     "cantidad": 1,
+     "puntos": -3.0
+    },
+    {
+     "clave": "dia_en_la_u",
+     "texto": "dias que vas a la U",
+     "cantidad": 5,
+     "puntos": -10.0
+    },
+    {
+     "clave": "docente_preferido",
+     "texto": "docentes preferidos",
+     "cantidad": 1,
+     "puntos": 6.0
+    }
+   ],
+   "semana": {
+    "LUNES": [
+     [
+      "DAT-253",
+      "10:00",
+      "12:00"
+     ],
+     [
+      "DAT-135",
+      "16:00",
+      "18:00"
+     ]
+    ],
+    "MARTES": [
+     [
+      "DAT-255",
+      "08:00",
+      "10:00"
+     ],
+     [
+      "INF-244",
+      "10:00",
+      "12:00"
+     ]
+    ],
+    "MIERCOLES": [
+     [
+      "DAT-253",
+      "10:00",
+      "12:00"
+     ],
+     [
+      "DAT-135",
+      "16:00",
+      "18:00"
+     ]
+    ],
+    "JUEVES": [
+     [
+      "DAT-255",
+      "08:00",
+      "10:00"
+     ],
+     [
+      "INF-244",
+      "10:00",
+      "12:00"
+     ]
+    ],
+    "VIERNES": [
+     [
+      "INF-244",
+      "16:00",
+      "18:00"
+     ]
+    ],
+    "SABADO": []
+   },
+   "choques": [
+    {
+     "sigla": "DAT-135",
+     "con": "Trabajo",
+     "dia": "LUNES",
+     "ini": "16:00",
+     "fin": "18:00"
+    },
+    {
+     "sigla": "DAT-135",
+     "con": "Trabajo",
+     "dia": "MIERCOLES",
+     "ini": "16:00",
+     "fin": "18:00"
+    },
+    {
+     "sigla": "INF-244",
+     "con": "Trabajo",
+     "dia": "VIERNES",
+     "ini": "16:00",
+     "fin": "18:00"
+    }
+   ],
+   "resumen": {
+    "dias_u": 5,
+    "horas_clase": 18.0,
+    "horas_choque": 6.0,
+    "horas_muertas": 0,
+    "viernes_libre": false,
+    "favoritos": 1,
+    "primera": "08:00",
+    "ultima": "18:00"
+   },
+   "eleccion": {
+    "DAT-135": {
+     "paralelo": "B",
+     "docente": "HUGO PAREDES BARRA",
+     "materia": "CALCULO III"
+    },
+    "INF-244": {
+     "paralelo": "C",
+     "docente": "JOSE LUIS ZEBALLOS ABASTO",
+     "materia": "BASE DE DATOS II"
+    },
+    "DAT-253": {
+     "paralelo": "A",
+     "docente": "MENFY MORALES RIOS",
+     "materia": "MINERIA DE DATOS (DATA MINING)"
+    },
+    "DAT-255": {
+     "paralelo": "A",
+     "docente": "MENFY MORALES RIOS",
+     "materia": "APRENDIZAJE AUTOMATICO (MACHINE LEARNING)"
+    }
+   },
+   "perspectivas": [
+    "Recomendada",
+    "Menos choques con pasantia y trabajo",
+    "Mas docentes preferidos",
+    "Sin horas muertas"
+   ]
+  },
+  "INF-244": {
+   "puntaje": -39.0,
+   "puntaje_100": 61,
+   "desglose": {
+    "hora_choque": -22.0,
+    "puente_largo": -2.0,
+    "temprano": -2.0,
+    "viernes": -3.0,
+    "dia_en_la_u": -10.0
+   },
+   "cuentas": {
+    "hora_choque": 5.5,
+    "puente_largo": 2,
+    "temprano": 4,
+    "viernes": 1,
+    "dia_en_la_u": 5
+   },
+   "explicacion": [
+    {
+     "clave": "hora_choque",
+     "texto": "horas que chocan con pasantia o trabajo",
+     "cantidad": 5.5,
+     "puntos": -22.0
+    },
+    {
+     "clave": "puente_largo",
+     "texto": "puentes largos para volver al trabajo",
+     "cantidad": 2,
+     "puntos": -2.0
+    },
+    {
+     "clave": "temprano",
+     "texto": "dias que empiezas antes de las 9",
+     "cantidad": 4,
+     "puntos": -2.0
+    },
+    {
+     "clave": "viernes",
+     "texto": "clases el viernes",
+     "cantidad": 1,
+     "puntos": -3.0
+    },
+    {
+     "clave": "dia_en_la_u",
+     "texto": "dias que vas a la U",
+     "cantidad": 5,
+     "puntos": -10.0
+    }
+   ],
+   "semana": {
+    "LUNES": [
+     [
+      "DAT-135",
+      "08:00",
+      "10:00"
+     ],
+     [
+      "DAT-253",
+      "10:00",
+      "12:00"
+     ],
+     [
+      "INF-244",
+      "18:00",
+      "20:00"
+     ]
+    ],
+    "MARTES": [
+     [
+      "DAT-255",
+      "08:00",
+      "10:00"
+     ]
+    ],
+    "MIERCOLES": [
+     [
+      "DAT-135",
+      "08:00",
+      "10:00"
+     ],
+     [
+      "DAT-253",
+      "10:00",
+      "12:00"
+     ],
+     [
+      "INF-244",
+      "18:00",
+      "20:00"
+     ]
+    ],
+    "JUEVES": [
+     [
+      "DAT-255",
+      "08:00",
+      "10:00"
+     ]
+    ],
+    "VIERNES": [
+     [
+      "DAT-135",
+      "12:00",
+      "14:00"
+     ]
+    ],
+    "SABADO": []
+   },
+   "choques": [
+    {
+     "sigla": "INF-244",
+     "con": "Trabajo",
+     "dia": "LUNES",
+     "ini": "18:00",
+     "fin": "20:00"
+    },
+    {
+     "sigla": "INF-244",
+     "con": "Trabajo",
+     "dia": "MIERCOLES",
+     "ini": "18:00",
+     "fin": "20:00"
+    },
+    {
+     "sigla": "DAT-135",
+     "con": "Pasantia",
+     "dia": "VIERNES",
+     "ini": "12:00",
+     "fin": "13:00"
+    },
+    {
+     "sigla": "DAT-135",
+     "con": "Pasantia",
+     "dia": "VIERNES",
+     "ini": "13:30",
+     "fin": "14:00"
+    }
+   ],
+   "resumen": {
+    "dias_u": 5,
+    "horas_clase": 18.0,
+    "horas_choque": 5.5,
+    "horas_muertas": 0,
+    "viernes_libre": false,
+    "favoritos": 0,
+    "primera": "08:00",
+    "ultima": "20:00"
+   },
+   "eleccion": {
+    "DAT-135": {
+     "paralelo": "A",
+     "docente": "OSCAR BOBARIN FLORES",
+     "materia": "CALCULO III"
+    },
+    "INF-244": {
+     "paralelo": "A",
+     "docente": "JOSE MARIA TAPIA BALTAZAR",
+     "materia": "BASE DE DATOS II"
+    },
+    "DAT-253": {
+     "paralelo": "A",
+     "docente": "MENFY MORALES RIOS",
+     "materia": "MINERIA DE DATOS (DATA MINING)"
+    },
+    "DAT-255": {
+     "paralelo": "A",
+     "docente": "MENFY MORALES RIOS",
+     "materia": "APRENDIZAJE AUTOMATICO (MACHINE LEARNING)"
+    }
+   },
+   "perspectivas": [
+    "Recomendada",
+    "Menos choques con pasantia y trabajo",
+    "Sin horas muertas"
+   ]
+  }
+ }
+}

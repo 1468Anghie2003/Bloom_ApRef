@@ -1,0 +1,171 @@
+{
+ "numero": 12,
+ "codigo": "F12",
+ "nombre": "Mineria del historial y despliegue",
+ "objetivo": "Aplicar sentimiento, deteccion de anomalias y pronostico al historial diario y empaquetar los modelos para la app.",
+ "teoria": "Mineria de datos sobre el historial que genera el propio agente; MLOps con registro de modelos, huellas y versiones.",
+ "entradas": [
+  "modelos/coach/q_coach_final.npz",
+  "modelos/planificador/q_plan_final.npz",
+  "modelos/registro_modelos.json"
+ ],
+ "salidas": [
+  "historial_simulado.csv",
+  "sentimiento_prueba.csv",
+  "anomalias.csv",
+  "pronostico.csv",
+  "app/modelos_app.json"
+ ],
+ "modelos": [
+  "Lexico de sentimiento con negaciones",
+  "Isolation Forest",
+  "Suavizado de Holt",
+  "PCA"
+ ],
+ "script": "pipeline/fase_12_mineria_y_despliegue.py",
+ "resumen": "Sentimiento con exactitud 0.94; Isolation Forest encuentra 100% de los dias atipicos; modelos empaquetados para la app.",
+ "hallazgos": [
+  "El historial usado en esta fase es simulado y asi se indica en cada grafico.",
+  "Repetir la semana anterior es una referencia dificil de superar porque la rutina es muy semanal.",
+  "El registro de modelos guarda huella y corrida para trazar que version usa la app."
+ ],
+ "imagenes": [
+  {
+   "codigo": "F12-01",
+   "archivo": "F12_01_sentimiento.png",
+   "titulo": "Evaluacion del analizador de sentimiento",
+   "explicacion": "El lexico maneja negaciones como 'no estoy mal' e intensificadores como 'muy'. El conjunto es pequeno y se redacto conociendo el lexico, asi que la exactitud es optimista; con el uso real se revisara.",
+   "principal": true
+  },
+  {
+   "codigo": "F12-02",
+   "archivo": "F12_02_animo_serie.png",
+   "titulo": "Serie de tiempo del animo",
+   "explicacion": "En la app esta serie se arma con los check in de cada dia. Aqui se muestra con datos simulados.",
+   "principal": false
+  },
+  {
+   "codigo": "F12-03",
+   "archivo": "F12_03_anomalias_pca.png",
+   "titulo": "Deteccion de dias atipicos",
+   "explicacion": "Los dias de enfermedad o viaje se separan del resto. La app los usa para no castigar la racha de puntos y sugerir un dia de excepcion.",
+   "principal": true
+  },
+  {
+   "codigo": "F12-04",
+   "archivo": "F12_04_puntos_anomalias.png",
+   "titulo": "Puntos diarios y dias atipicos",
+   "explicacion": "Vista de calendario como la que muestra la seccion Progreso de la app.",
+   "principal": false
+  },
+  {
+   "codigo": "F12-05",
+   "archivo": "F12_05_pronostico.png",
+   "titulo": "Pronostico de puntos",
+   "explicacion": "Holt suaviza el nivel y la tendencia. Se compara con dos referencias ingenuas; repetir la semana anterior captura bien la rutina semanal.",
+   "principal": false
+  },
+  {
+   "codigo": "F12-06",
+   "archivo": "F12_06_correlaciones.png",
+   "titulo": "Correlaciones del historial",
+   "explicacion": "El animo se relaciona con cumplir y con no ignorar avisos. Es la base del consejo que da el asistente emocional.",
+   "principal": false
+  },
+  {
+   "codigo": "F12-07",
+   "archivo": "F12_07_por_dia_semana.png",
+   "titulo": "Patron por dia de la semana",
+   "explicacion": "SIMULACION. Los martes y jueves rinden menos por la carga de la noche; el sabado concentra tareas. La app recomienda en que areas mejorar.",
+   "principal": false
+  },
+  {
+   "codigo": "F12-08",
+   "archivo": "F12_08_registro_modelos.png",
+   "titulo": "Registro de modelos",
+   "explicacion": "Cada modelo guarda su corrida, metricas y huella. Si se reentrena, la app sabe que version usa y se puede volver atras.",
+   "principal": true
+  },
+  {
+   "codigo": "F12-09",
+   "archivo": "F12_09_pipeline.png",
+   "titulo": "Diagrama del pipeline",
+   "explicacion": "Lila: datos y documentos. Rosa: mineria. Borgona: aprendizaje por refuerzo del coach. Azul: planificador. Dorado: despliegue.",
+   "principal": true
+  },
+  {
+   "codigo": "F12-10",
+   "archivo": "F12_10_ciclo_de_vida.png",
+   "titulo": "Ciclo de vida en uso",
+   "explicacion": "La app no se queda fija: cada respuesta actualiza la tabla Q y el bandido. Desde los 14 dias se activa la deteccion de dias atipicos.",
+   "principal": false
+  }
+ ],
+ "metricas": [
+  {
+   "nombre": "sentimiento_exactitud",
+   "valor": 0.944,
+   "unidad": "",
+   "interpretacion": "Exactitud del lexico en 36 frases de prueba"
+  },
+  {
+   "nombre": "sentimiento_f1_macro",
+   "valor": 0.942,
+   "unidad": "",
+   "interpretacion": "F1 macro en las tres clases"
+  },
+  {
+   "nombre": "anomalias_recall",
+   "valor": 1.0,
+   "unidad": "",
+   "interpretacion": "Dias atipicos inyectados que el Isolation Forest encontro"
+  },
+  {
+   "nombre": "anomalias_precision",
+   "valor": 0.889,
+   "unidad": "",
+   "interpretacion": "Dias marcados que realmente eran atipicos"
+  },
+  {
+   "nombre": "mae_holt",
+   "valor": 34.69,
+   "unidad": "",
+   "interpretacion": "Error medio en puntos del pronostico de Holt"
+  },
+  {
+   "nombre": "mae_semana_anterior",
+   "valor": 21.61,
+   "unidad": "",
+   "interpretacion": "Error medio repitiendo la semana anterior"
+  }
+ ],
+ "archivos": [
+  {
+   "archivo": "salidas/fase_12/datos/historial_simulado.csv",
+   "descripcion": "SIMULACION de 16 semanas con el agente ganador y el perfil estimado, con 8 dias atipicos inyectados"
+  },
+  {
+   "archivo": "salidas/fase_12/datos/sentimiento_prueba.csv",
+   "descripcion": "Frases de prueba redactadas y etiquetadas a mano para evaluar el lexico"
+  },
+  {
+   "archivo": "salidas/fase_12/datos/anomalias.csv",
+   "descripcion": "Deteccion de dias atipicos"
+  },
+  {
+   "archivo": "salidas/fase_12/datos/pronostico.csv",
+   "descripcion": "Error absoluto medio del pronostico de 7 dias con validacion hacia adelante"
+  },
+  {
+   "archivo": "app/modelos_app.json",
+   "descripcion": "Paquete de modelos que carga la app al iniciar"
+  }
+ ],
+ "duracion_s": 1.9,
+ "corrida": "C20261130_105901_dbe5",
+ "fecha": "2026-11-30T11:12:02",
+ "entorno": {
+  "python": "3.13.18",
+  "sistema": "Linux"
+ }
+}

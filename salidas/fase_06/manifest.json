@@ -1,0 +1,186 @@
+{
+ "numero": 6,
+ "codigo": "F06",
+ "nombre": "Proceso de decision de Markov y Bellman",
+ "objetivo": "Formalizar el problema como MDP y verificar con un caso pequeno que los metodos TD llegan a la solucion de Bellman.",
+ "teoria": "Ecuacion de optimalidad de Bellman: V*(s) = max_a sum_s' P(s'|s,a) [R(s,a,s') + gamma V*(s')].",
+ "entradas": [
+  "Modelo de usuario simulado de bloom/rl/coach.py",
+  "Reglas y recompensas del coach"
+ ],
+ "salidas": [
+  "recompensas.csv",
+  "modelo_transicion.csv",
+  "valores_optimos.csv",
+  "convergencia_td.csv"
+ ],
+ "modelos": [
+  "Iteracion de valor",
+  "Iteracion de politica",
+  "TD(0)",
+  "Q-learning",
+  "SARSA"
+ ],
+ "script": "pipeline/fase_06_mdp_y_bellman.py",
+ "resumen": "El mini MDP de 256 estados se resolvio exacto en 17 iteraciones; TD(0), Q-learning y SARSA convergen a esa solucion.",
+ "hallazgos": [
+  "La politica optima deja de avisar cuando la meta del dia ya esta cumplida: el castigo por molestar es mayor que la ganancia.",
+  "Iteracion de valor y de politica dan la misma politica, lo que valida el modelo.",
+  "El agente grande no puede usar programacion dinamica porque no conoce P; por eso se entrena con metodos TD."
+ ],
+ "imagenes": [
+  {
+   "codigo": "F06-01",
+   "archivo": "F06_01_ciclo_agente_entorno.png",
+   "titulo": "Ciclo agente y entorno",
+   "explicacion": "El agente observa el estado, elige una accion permitida por las reglas, el entorno responde con una recompensa y un nuevo estado. Asi aprende de su experiencia.",
+   "principal": true
+  },
+  {
+   "codigo": "F06-02",
+   "archivo": "F06_02_componentes.png",
+   "titulo": "Componentes del RL aplicados al proyecto",
+   "explicacion": "Cada componente visto en clase tiene su equivalente concreto en el coach.",
+   "principal": true
+  },
+  {
+   "codigo": "F06-03",
+   "archivo": "F06_03_tabla_recompensas.png",
+   "titulo": "Tabla de recompensas y castigos",
+   "explicacion": "Dormir a tiempo pesa mas porque afecta todo el dia siguiente. Pulsar Mas tarde es el castigo mayor porque la usuaria pidio no recibir avisos repetidos.",
+   "principal": true
+  },
+  {
+   "codigo": "F06-04",
+   "archivo": "F06_04_respuesta_usuario.png",
+   "titulo": "Curvas de respuesta del usuario simulado",
+   "explicacion": "Cada linea lila es una persona con distinta hora de mayor receptividad. El agente nunca ve estos parametros; solo ve si cumple o no.",
+   "principal": false
+  },
+  {
+   "codigo": "F06-05",
+   "archivo": "F06_05_mascara_acciones.png",
+   "titulo": "Mascara de acciones permitidas",
+   "explicacion": "Las reglas duras viven en la mascara. Dormir solo se permite desde las 21:00 y en horas ocupadas solo queda el silencio.",
+   "principal": false
+  },
+  {
+   "codigo": "F06-06",
+   "archivo": "F06_06_modelo_transicion.png",
+   "titulo": "Probabilidades de transicion del mini MDP",
+   "explicacion": "La probabilidad de exito cae con cada aviso previo por la fatiga. Esto hace que el MDP sea estocastico y que la decision de hoy cambie el futuro.",
+   "principal": false
+  },
+  {
+   "codigo": "F06-07",
+   "archivo": "F06_07_convergencia_valor.png",
+   "titulo": "Convergencia de la iteracion de valor",
+   "explicacion": "En un horizonte finito la iteracion de valor termina en tantas iteraciones como horas tiene el dia. Es la solucion exacta de la ecuacion de Bellman.",
+   "principal": true
+  },
+  {
+   "codigo": "F06-08",
+   "archivo": "F06_08_valores_optimos.png",
+   "titulo": "Funcion de valor optima",
+   "explicacion": "El valor baja con la hora porque quedan menos oportunidades, y baja con los avisos ya enviados porque la persona se cansa.",
+   "principal": false
+  },
+  {
+   "codigo": "F06-09",
+   "archivo": "F06_09_politica_optima.png",
+   "titulo": "Politica optima del mini MDP",
+   "explicacion": "Con 3 bloques ya logrados la politica deja de avisar: no hay recompensa extra y solo quedaria el costo de molestar.",
+   "principal": false
+  },
+  {
+   "codigo": "F06-10",
+   "archivo": "F06_10_convergencia_td.png",
+   "titulo": "Convergencia de TD(0), Q-learning y SARSA hacia V*",
+   "explicacion": "Sin conocer el modelo, solo con experiencia, los tres metodos se acercan al valor exacto. Q-learning apunta a V*; SARSA aprende el valor de su propia politica con exploracion, por eso queda un poco por debajo.",
+   "principal": true
+  },
+  {
+   "codigo": "F06-11",
+   "archivo": "F06_11_ecuaciones.png",
+   "titulo": "Ecuaciones de Bellman y de diferencias temporales",
+   "explicacion": "Resumen de las ecuaciones usadas. La segunda se resuelve exacta en el mini MDP; las tres ultimas se usan en el agente grande.",
+   "principal": false
+  },
+  {
+   "codigo": "F06-12",
+   "archivo": "F06_12_propagacion_valor.png",
+   "titulo": "Propagacion del valor hacia el inicio del dia",
+   "explicacion": "En cada iteracion el valor viaja una hora hacia atras. Asi la recompensa de terminar el dia con la meta cumplida llega hasta la primera decision.",
+   "principal": false
+  }
+ ],
+ "metricas": [
+  {
+   "nombre": "iteraciones_valor",
+   "valor": 17.0,
+   "unidad": "",
+   "interpretacion": "Iteraciones hasta que el residuo de Bellman fue menor a 1e-9"
+  },
+  {
+   "nombre": "V_inicio",
+   "valor": 1.9539,
+   "unidad": "",
+   "interpretacion": "Valor optimo del estado inicial: sabado 6:00, sin avisos, sin estudio"
+  },
+  {
+   "nombre": "iteraciones_politica",
+   "valor": 3.0,
+   "unidad": "",
+   "interpretacion": "Iteraciones de mejora de politica hasta que la politica no cambia"
+  },
+  {
+   "nombre": "coincidencia_politicas",
+   "valor": 100.0,
+   "unidad": "%",
+   "interpretacion": "Coincidencia entre iteracion de valor y de politica"
+  },
+  {
+   "nombre": "rmse_final_td0",
+   "valor": 0.094,
+   "unidad": "",
+   "interpretacion": "Error cuadratico frente a V* despues de 40000 episodios con td0"
+  },
+  {
+   "nombre": "rmse_final_qlearning",
+   "valor": 0.1792,
+   "unidad": "",
+   "interpretacion": "Error cuadratico frente a V* despues de 40000 episodios con qlearning"
+  },
+  {
+   "nombre": "rmse_final_sarsa",
+   "valor": 0.2989,
+   "unidad": "",
+   "interpretacion": "Error cuadratico frente a V* despues de 40000 episodios con sarsa"
+  }
+ ],
+ "archivos": [
+  {
+   "archivo": "salidas/fase_06/datos/modelo_transicion.csv",
+   "descripcion": "Probabilidades estimadas por simulacion de 400 personas"
+  },
+  {
+   "archivo": "salidas/fase_06/datos/valores_optimos.csv",
+   "descripcion": "Valor optimo y politica por estado"
+  },
+  {
+   "archivo": "salidas/fase_06/datos/convergencia_td.csv",
+   "descripcion": "Convergencia de los metodos TD hacia el valor de Bellman"
+  },
+  {
+   "archivo": "salidas/fase_06/datos/recompensas.csv",
+   "descripcion": "Tabla de recompensas y castigos del coach"
+  }
+ ],
+ "duracion_s": 5.61,
+ "corrida": "C20261130_105901_dbe5",
+ "fecha": "2026-11-30T10:59:28",
+ "entorno": {
+  "python": "3.13.18",
+  "sistema": "Linux"
+ }
+}

@@ -1,0 +1,37 @@
+﻿texto,real,puntaje,pred
+"Hoy me fue muy bien, termine todo",1,0.7615941559557649,1
+"Estoy agotada, dormi poco",-1,-0.8700616617426719,-1
+"Normal, fui a clases",0,0.0,0
+"Que feliz, aprobe Base de Datos",1,0.8700616617426719,1
+"No pude estudiar nada, estoy frustrada",-1,-0.03332099313882289,0
+Comi y trabaje,0,0.0,0
+Me siento tranquila y con energia,1,0.5827829453479102,1
+Demasiado estres con los parciales,-1,-0.8121570079614577,-1
+Fui a la pasantia,0,0.0,0
+Super productiva hoy,1,0.8700616617426719,1
+Me siento triste y cansada,-1,-0.8232006455858831,-1
+Hoy hubo ingles,0,0.0,0
+"Logre ir al gym, orgullosa",1,0.8700616617426719,1
+"Horrible dia, llore",-1,-0.9051482536448664,-1
+Saque a los cachorros,0,0.0,0
+Genial la clase de Deep Learning,1,0.5827829453479102,1
+Muy preocupada por el sorteo,-1,-0.6351489523872873,-1
+Estudie un rato,0,0.0,0
+"No estoy mal, solo cansada",-1,-0.14888503362331804,0
+No fue tan dificil,1,0.22918899653509897,1
+Bastante bien la verdad,1,0.40810325523432495,1
+Flojera total,-1,-0.32151273753163434,-1
+Lave ropa y limpie,0,0.0,0
+Gracias a Dios todo salio bien,1,0.5827829453479102,1
+Estoy enferma,-1,-0.5827829453479102,-1
+Dia tranquilo en la iglesia,1,0.32151273753163434,1
+Atrasada con todo,-1,-0.46211715726000974,-1
+Mañana hay examen,0,0.0,0
+Cumpli mis metas 💪,1,0.8232006455858831,1
+Me duele la cabeza 😩,-1,-0.5827829453479102,-1
+Vi una pelicula,0,0.0,0
+Me siento en paz ✨,1,0.6822617902381698,1
+Que dia tan pesado,-1,-0.32151273753163434,-1
+Almorce en el trabajo,0,0.0,0
+Contenta con mi avance,1,0.8232006455858831,1
+Estoy ansiosa,-1,-0.5827829453479102,-1

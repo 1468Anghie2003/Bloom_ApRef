@@ -1,0 +1,201 @@
+{
+ "numero": 7,
+ "codigo": "F07",
+ "nombre": "Entrenamiento del agente coach",
+ "objetivo": "Entrenar Q-learning, SARSA, Expected SARSA y Dyna-Q sobre semanas simuladas y registrar su aprendizaje en fotos.",
+ "teoria": "Control por diferencias temporales con exploracion epsilon codiciosa que decrece de 1 a 0.05.",
+ "entradas": [
+  "modelos/tipos_dia.json",
+  "Perfil de la fase 01",
+  "Poblacion de personas simuladas"
+ ],
+ "salidas": [
+  "modelos/coach/q_*.npy",
+  "curvas_resumen.csv",
+  "repeticion_entrenamiento.json",
+  "fotos_entrenamiento/"
+ ],
+ "modelos": [
+  "Q-learning",
+  "SARSA",
+  "Expected SARSA",
+  "Dyna-Q",
+  "Bandido de Thompson para el tono"
+ ],
+ "script": "pipeline/fase_07_entrenamiento_coach.py",
+ "resumen": "Se entrenaron 4 algoritmos con 3 semillas y 40000 semanas cada uno. Se guardaron 64 fotos.",
+ "hallazgos": [
+  "La exploracion inicial produce muchos castigos; el calendario de epsilon los reduce rapido.",
+  "Dyna-Q no aprovecha su modelo porque el entorno es muy aleatorio y el modelo guarda solo la ultima transicion.",
+  "Las fotos muestran como el agente pasa de avisar al azar a avisar en pocas horas bien elegidas."
+ ],
+ "imagenes": [
+  {
+   "codigo": "F07-01",
+   "archivo": "F07_01_curvas_aprendizaje.png",
+   "titulo": "Curvas de aprendizaje",
+   "explicacion": "El retorno sube mientras la exploracion baja. Q-learning, SARSA y Expected SARSA llegan a niveles parecidos; Dyna-Q aprende mas lento en este entorno muy aleatorio.",
+   "principal": true
+  },
+  {
+   "codigo": "F07-02",
+   "archivo": "F07_02_error_td.png",
+   "titulo": "Error de diferencia temporal",
+   "explicacion": "El error TD mide cuanto se corrige Q en cada paso. Cuando baja, la estimacion de valor esta cerca de satisfacer la ecuacion de Bellman.",
+   "principal": false
+  },
+  {
+   "codigo": "F07-03",
+   "archivo": "F07_03_exploracion.png",
+   "titulo": "Calendario de exploracion epsilon",
+   "explicacion": "Al principio el agente prueba acciones al azar para conocer el entorno. Luego explota lo aprendido. Nunca baja de 0.05 para seguir descubriendo.",
+   "principal": false
+  },
+  {
+   "codigo": "F07-04",
+   "archivo": "F07_04_castigos_entrenamiento.png",
+   "titulo": "Castigos durante el entrenamiento",
+   "explicacion": "Al inicio el agente molesta mucho y recibe castigos. A medida que aprende, los Mas tarde caen. SARSA castiga su propia exploracion y por eso es algo mas prudente.",
+   "principal": false
+  },
+  {
+   "codigo": "F07-05",
+   "archivo": "F07_05_fotos_qlearning.png",
+   "titulo": "Fotos del entrenamiento de Q-learning",
+   "explicacion": "Nueve fotos de la misma semana de la usuaria en distintos momentos del entrenamiento. Al inicio el agente avisa al azar y recibe rojos; al final avisa menos, en mejores horas, y casi todo es verde.",
+   "principal": true
+  },
+  {
+   "codigo": "F07-06",
+   "archivo": "F07_06_fotos_sarsa.png",
+   "titulo": "Fotos del entrenamiento de SARSA",
+   "explicacion": "La misma secuencia para SARSA. Se puede comparar con la de Q-learning foto por foto.",
+   "principal": false
+  },
+  {
+   "codigo": "F07-07",
+   "archivo": "F07_07_recorrido_sabado.png",
+   "titulo": "Recorrido de un dia paso a paso",
+   "explicacion": "Como la bolita del ejercicio de clase: el agente avanza hora por hora, decide y acumula recompensa. Este recorrido es el que el dashboard repite en vivo.",
+   "principal": true
+  },
+  {
+   "codigo": "F07-08",
+   "archivo": "F07_08_recompensa_acumulada.png",
+   "titulo": "Recompensa acumulada dentro de la semana",
+   "explicacion": "La misma semana y la misma persona: la politica final acumula mas recompensa porque elige mejor cuando hablar y cuando callar.",
+   "principal": false
+  },
+  {
+   "codigo": "F07-09",
+   "archivo": "F07_09_acciones_en_el_tiempo.png",
+   "titulo": "Distribucion de acciones durante el entrenamiento",
+   "explicacion": "El silencio crece: el agente aprende que no todas las horas merecen un aviso. Los avisos de estudio y dormir se mantienen porque son los que mas recompensa traen.",
+   "principal": false
+  },
+  {
+   "codigo": "F07-10",
+   "archivo": "F07_10_cobertura_estados.png",
+   "titulo": "Estados visitados durante el entrenamiento",
+   "explicacion": "Solo una fraccion de los estados posibles ocurre en la practica. La tabla Q aprende donde la vida real pasa.",
+   "principal": false
+  },
+  {
+   "codigo": "F07-11",
+   "archivo": "F07_11_tiempo_computo.png",
+   "titulo": "Tiempo de entrenamiento",
+   "explicacion": "Dyna-Q hace pasos de planificacion extra por cada paso real y cuesta varias veces mas. Los metodos TD simples corren en segundos en una laptop.",
+   "principal": false
+  },
+  {
+   "codigo": "F07-12",
+   "archivo": "F07_12_balance_recompensas.png",
+   "titulo": "Balance de recompensas y castigos",
+   "explicacion": "Los castigos se reducen con el entrenamiento mientras las recompensas suben: el agente aprende a no molestar sin dejar de ayudar.",
+   "principal": false
+  }
+ ],
+ "metricas": [
+  {
+   "nombre": "retorno_final_qlearning",
+   "valor": 44.928,
+   "unidad": "",
+   "interpretacion": "Retorno medio de las ultimas 2000 semanas de entrenamiento con Q-learning"
+  },
+  {
+   "nombre": "segundos_qlearning",
+   "valor": 34.5,
+   "unidad": "s",
+   "interpretacion": "Segundos por corrida de Q-learning"
+  },
+  {
+   "nombre": "retorno_final_sarsa",
+   "valor": 45.172,
+   "unidad": "",
+   "interpretacion": "Retorno medio de las ultimas 2000 semanas de entrenamiento con SARSA"
+  },
+  {
+   "nombre": "segundos_sarsa",
+   "valor": 32.8,
+   "unidad": "s",
+   "interpretacion": "Segundos por corrida de SARSA"
+  },
+  {
+   "nombre": "retorno_final_esarsa",
+   "valor": 44.798,
+   "unidad": "",
+   "interpretacion": "Retorno medio de las ultimas 2000 semanas de entrenamiento con Expected SARSA"
+  },
+  {
+   "nombre": "segundos_esarsa",
+   "valor": 34.8,
+   "unidad": "s",
+   "interpretacion": "Segundos por corrida de Expected SARSA"
+  },
+  {
+   "nombre": "retorno_final_dynaq",
+   "valor": 42.102,
+   "unidad": "",
+   "interpretacion": "Retorno medio de las ultimas 2000 semanas de entrenamiento con Dyna-Q"
+  },
+  {
+   "nombre": "segundos_dynaq",
+   "valor": 101.8,
+   "unidad": "s",
+   "interpretacion": "Segundos por corrida de Dyna-Q"
+  },
+  {
+   "nombre": "estados_posibles",
+   "valor": 61236.0,
+   "unidad": "",
+   "interpretacion": "Tamano del espacio de estados del coach"
+  },
+  {
+   "nombre": "estados_visitados",
+   "valor": 18345.0,
+   "unidad": "",
+   "interpretacion": "Estados con algun valor aprendido al final, Q-learning semilla 0"
+  }
+ ],
+ "archivos": [
+  {
+   "archivo": "salidas/fase_07/datos/curvas.npz",
+   "descripcion": "Curvas completas de entrenamiento por algoritmo y semilla"
+  },
+  {
+   "archivo": "salidas/fase_07/datos/curvas_resumen.csv",
+   "descripcion": "Curvas promediadas por ventanas de episodios"
+  },
+  {
+   "archivo": "salidas/fase_07/datos/repeticion_entrenamiento.json",
+   "descripcion": "Semanas completas grabadas durante el entrenamiento para repetirlas en vivo en el dashboard"
+  }
+ ],
+ "duracion_s": 368.26,
+ "corrida": "C20261130_105901_dbe5",
+ "fecha": "2026-11-30T11:05:38",
+ "entorno": {
+  "python": "3.13.18",
+  "sistema": "Linux"
+ }
+}

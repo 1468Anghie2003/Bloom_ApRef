@@ -1,0 +1,151 @@
+{
+ "numero": 10,
+ "codigo": "F10",
+ "nombre": "Robustez, tono y adaptacion en vivo",
+ "objetivo": "Probar hiperparametros, el bandido de tono, la adaptacion a personas nuevas y cambios de rutina.",
+ "teoria": "Dilema exploracion explotacion en dos niveles: epsilon para el estado y Thompson para el tono.",
+ "entradas": [
+  "modelos/coach/q_coach_final.npz",
+  "modelos/coach/q_*_s0.npy"
+ ],
+ "salidas": [
+  "sensibilidad.csv",
+  "epsilon_variantes.csv",
+  "bandido.csv",
+  "adaptacion.csv",
+  "robustez_rutina.csv"
+ ],
+ "modelos": [
+  "Q-learning",
+  "SARSA",
+  "Bandido de Thompson con distribucion Beta"
+ ],
+ "script": "pipeline/fase_10_robustez_y_adaptacion.py",
+ "resumen": "Mejor combinacion de la grilla: alpha 1.0, gamma 0.5. El bandido aprende el tono preferido y el preentrenamiento da 18.6 puntos extra al inicio.",
+ "hallazgos": [
+  "Gamma 0.97 rinde peor porque las recompensas del coach son cercanas en el tiempo.",
+  "El tono no depende del estado sino de la persona; separarlo en un bandido lo aprende mas rapido.",
+  "El agente aguanta quitar la pasantia sin reentrenar."
+ ],
+ "imagenes": [
+  {
+   "codigo": "F10-01",
+   "archivo": "F10_01_sensibilidad.png",
+   "titulo": "Sensibilidad a alpha y gamma",
+   "explicacion": "Gamma 0.97 da de los peores resultados porque las recompensas del coach llegan en la misma hora o el mismo dia. Entre 0.5 y 0.8 la diferencia es de uno o dos puntos, dentro del ruido de una sola semilla; se usa 0.8 para que el aviso de dormir de las 21h alcance a valorar el bono de sueno.",
+   "principal": true
+  },
+  {
+   "codigo": "F10-02",
+   "archivo": "F10_02_curvas_epsilon.png",
+   "titulo": "Curvas segun el calendario de exploracion",
+   "explicacion": "Con un presupuesto corto de semanas, bajar epsilon rapido rinde algo mas. Un epsilon fijo bajo molesta menos pero explora poco y deja estados sin conocer.",
+   "principal": false
+  },
+  {
+   "codigo": "F10-03",
+   "archivo": "F10_03_resultado_epsilon.png",
+   "titulo": "Retorno final por calendario de exploracion",
+   "explicacion": "Las diferencias entre calendarios son de pocos puntos con una sola semilla; ninguno cambia la conclusion sobre el algoritmo.",
+   "principal": false
+  },
+  {
+   "codigo": "F10-04",
+   "archivo": "F10_04_bandido_posteriores.png",
+   "titulo": "Evolucion de la creencia del bandido de tono",
+   "explicacion": "Al inicio las tres curvas son iguales. Con el uso se separan y el tono que mejor funciona concentra la probabilidad. Como la usuaria pidio un tono calido con humor, el animado gana.",
+   "principal": true
+  },
+  {
+   "codigo": "F10-05",
+   "archivo": "F10_05_tono_en_el_tiempo.png",
+   "titulo": "Tono elegido a lo largo del uso",
+   "explicacion": "Muestreo de Thompson explora al principio y luego concentra los avisos en el tono que mejor funciona.",
+   "principal": false
+  },
+  {
+   "codigo": "F10-06",
+   "archivo": "F10_06_arrepentimiento.png",
+   "titulo": "Arrepentimiento acumulado del bandido",
+   "explicacion": "El arrepentimiento mide cuanto se pierde por no usar siempre el mejor tono. Thompson crece cada vez mas lento: aprende.",
+   "principal": false
+  },
+  {
+   "codigo": "F10-07",
+   "archivo": "F10_07_adaptacion_en_vivo.png",
+   "titulo": "Adaptacion en vivo",
+   "explicacion": "Los agentes preentrenados superan desde la primera semana a aprender desde cero; Q-learning se recupera en unas 5 semanas al ajustarse a la persona. Aprender desde cero tardaria meses. La linea de reglas fijas es su promedio, porque nunca se adapta.",
+   "principal": true
+  },
+  {
+   "codigo": "F10-08",
+   "archivo": "F10_08_valor_preentrenamiento.png",
+   "titulo": "Valor del preentrenamiento",
+   "explicacion": "El preentrenamiento es lo que permite usar el agente desde el dia uno. Sin el, la usuaria tendria que soportar meses de avisos al azar.",
+   "principal": false
+  },
+  {
+   "codigo": "F10-09",
+   "archivo": "F10_09_cambio_rutina.png",
+   "titulo": "Robustez a quitar la pasantia",
+   "explicacion": "Al quitar la pasantia cambia la capacidad de cada hora. El agente sigue funcionando sin reentrenar porque su estado usa tipos de dia y franjas, no horas fijas.",
+   "principal": false
+  },
+  {
+   "codigo": "F10-10",
+   "archivo": "F10_10_examenes.png",
+   "titulo": "Robustez a la frecuencia de examenes",
+   "explicacion": "Cuando hay mas examenes el agente sube los minutos de estudio porque el examen entra a su estado como tipo de dia.",
+   "principal": false
+  }
+ ],
+ "metricas": [
+  {
+   "nombre": "mejor_alpha",
+   "valor": 1.0,
+   "unidad": "",
+   "interpretacion": "Paso de aprendizaje inicial con mejor retorno en la grilla"
+  },
+  {
+   "nombre": "mejor_gamma",
+   "valor": 0.5,
+   "unidad": "",
+   "interpretacion": "Factor de descuento con mejor retorno en la grilla"
+  },
+  {
+   "nombre": "ganancia_preentrenamiento",
+   "valor": 18.58,
+   "unidad": "",
+   "interpretacion": "Retorno extra en las primeras 4 semanas por partir de la tabla preentrenada"
+  }
+ ],
+ "archivos": [
+  {
+   "archivo": "salidas/fase_10/datos/sensibilidad.csv",
+   "descripcion": "Retorno en prueba para cada combinacion de alpha y gamma"
+  },
+  {
+   "archivo": "salidas/fase_10/datos/epsilon_variantes.csv",
+   "descripcion": "Calendarios de exploracion"
+  },
+  {
+   "archivo": "salidas/fase_10/datos/bandido.csv",
+   "descripcion": "Parametros Beta de cada tono semana a semana"
+  },
+  {
+   "archivo": "salidas/fase_10/datos/adaptacion.csv",
+   "descripcion": "Retorno semana a semana con personas nuevas"
+  },
+  {
+   "archivo": "salidas/fase_10/datos/robustez_rutina.csv",
+   "descripcion": "Resultado al cambiar la rutina sin reentrenar"
+  }
+ ],
+ "duracion_s": 152.13,
+ "corrida": "C20261130_105901_dbe5",
+ "fecha": "2026-11-30T11:08:25",
+ "entorno": {
+  "python": "3.13.18",
+  "sistema": "Linux"
+ }
+}

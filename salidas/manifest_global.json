@@ -1,0 +1,199 @@
+{
+ "generado": "2026-11-30T15:16:00",
+ "corridas": [
+  "C20261130_105901_dbe5",
+  "C20261130_143718_dcef"
+ ],
+ "fases": [
+  {
+   "numero": 1,
+   "codigo": "F01",
+   "nombre": "Perfil, rutina y capacidad semanal",
+   "objetivo": "Traducir la rutina real en datos que el agente pueda usar: bloques fijos, horas libres y metas.",
+   "resumen": "La rutina se convirtio en una matriz de capacidad de 7 dias por 18 horas. Con pasantia, de lunes a jueves no hay horas libres completas.",
+   "hallazgos": [
+    "De lunes a jueves hay 4 horas libres completas y 16 horas de micro ventanas.",
+    "El sabado tiene 14 horas libres y concentra la flexibilidad de la semana.",
+    "La meta de 90 minutos diarios de estudio no cabe completa entre semana y exige compensar el fin de semana."
+   ],
+   "n_imagenes": 10,
+   "duracion_s": 1.39,
+   "script": "pipeline/fase_01_perfil_y_rutina.py",
+   "corrida": "C20261130_105901_dbe5"
+  },
+  {
+   "numero": 2,
+   "codigo": "F02",
+   "nombre": "Extraccion de documentos academicos",
+   "objetivo": "Leer los PDF de horarios y el record academico y convertirlos en tablas limpias.",
+   "resumen": "Se extrajeron 396 bloques de 80 materias en tres gestiones.",
+   "hallazgos": [
+    "El 100 % de los bloques trae docente.",
+    "El lector por capas separa el horario del nombre del docente aunque esten encimados.",
+    "El record se procesa de forma local y solo salen siglas aprobadas."
+   ],
+   "n_imagenes": 10,
+   "duracion_s": 2.02,
+   "script": "pipeline/fase_02_extraccion_documentos.py",
+   "corrida": "C20261130_105901_dbe5"
+  },
+  {
+   "numero": 3,
+   "codigo": "F03",
+   "nombre": "Oferta academica y combinaciones de inscripcion",
+   "objetivo": "Limpiar la oferta y generar todas las combinaciones de horario validas con su puntaje y planes B.",
+   "resumen": "6 de 6 combinaciones son validas. La recomendada suma -27.0 puntos y cada materia con varios paralelos tiene plan B.",
+   "hallazgos": [
+    "La busqueda exhaustiva es suficiente porque el espacio es pequeno: el problema real es la falta de tiempo en el sorteo, no el calculo.",
+    "El docente casi nunca esta en el PDF, por eso la preferencia es un boton opcional y no una regla."
+   ],
+   "n_imagenes": 10,
+   "duracion_s": 1.16,
+   "script": "pipeline/fase_03_oferta_y_combinaciones.py",
+   "corrida": "C20261130_143718_dcef"
+  },
+  {
+   "numero": 4,
+   "codigo": "F04",
+   "nombre": "Malla, prerrequisitos y ruta de avance",
+   "objetivo": "Modelar la malla como grafo dirigido para recomendar materias y estimar cuanto falta para titularse.",
+   "resumen": "Avance 51.1 %. Recomendadas: DAT-264, DAT-263, DAT-251, DAT-242, DAT-262, TRA-256. Ruta minima de 5 semestres.",
+   "hallazgos": [
+    "La materia con mas profundidad pendiente es INF-114.",
+    "Con 6 materias por semestre la titulacion minima es en 5 semestres, contando el que cursa.",
+    "Despues de cierto numero de materias por semestre no se gana tiempo por la cadena de prerrequisitos."
+   ],
+   "n_imagenes": 10,
+   "duracion_s": 1.85,
+   "script": "pipeline/fase_04_malla_y_prerrequisitos.py",
+   "corrida": "C20261130_105901_dbe5"
+  },
+  {
+   "numero": 5,
+   "codigo": "F05",
+   "nombre": "Tipos de dia con aprendizaje no supervisado",
+   "objetivo": "Agrupar dias simulados en pocos tipos para que el agente de RL generalice entre dias parecidos.",
+   "resumen": "Se eligieron 6 tipos de dia: Domingo, Dia laboral cargado, Sabado de tareas, Dia laboral con hueco, Dia laboral cargado con examen, Domingo con examen.",
+   "hallazgos": [
+    "Los lunes a jueves comparten casi el mismo tipo, lo que permite aprender de cuatro dias a la vez.",
+    "HDBSCAN y OPTICS confirman estructura, pero con mas subgrupos de los convenientes para la tabla Q."
+   ],
+   "n_imagenes": 10,
+   "duracion_s": 3.67,
+   "script": "pipeline/fase_05_tipos_de_dia.py",
+   "corrida": "C20261130_105901_dbe5"
+  },
+  {
+   "numero": 6,
+   "codigo": "F06",
+   "nombre": "Proceso de decision de Markov y Bellman",
+   "objetivo": "Formalizar el problema como MDP y verificar con un caso pequeno que los metodos TD llegan a la solucion de Bellman.",
+   "resumen": "El mini MDP de 256 estados se resolvio exacto en 17 iteraciones; TD(0), Q-learning y SARSA convergen a esa solucion.",
+   "hallazgos": [
+    "La politica optima deja de avisar cuando la meta del dia ya esta cumplida: el castigo por molestar es mayor que la ganancia.",
+    "Iteracion de valor y de politica dan la misma politica, lo que valida el modelo.",
+    "El agente grande no puede usar programacion dinamica porque no conoce P; por eso se entrena con metodos TD."
+   ],
+   "n_imagenes": 12,
+   "duracion_s": 5.61,
+   "script": "pipeline/fase_06_mdp_y_bellman.py",
+   "corrida": "C20261130_105901_dbe5"
+  },
+  {
+   "numero": 7,
+   "codigo": "F07",
+   "nombre": "Entrenamiento del agente coach",
+   "objetivo": "Entrenar Q-learning, SARSA, Expected SARSA y Dyna-Q sobre semanas simuladas y registrar su aprendizaje en fotos.",
+   "resumen": "Se entrenaron 4 algoritmos con 3 semillas y 40000 semanas cada uno. Se guardaron 64 fotos.",
+   "hallazgos": [
+    "La exploracion inicial produce muchos castigos; el calendario de epsilon los reduce rapido.",
+    "Dyna-Q no aprovecha su modelo porque el entorno es muy aleatorio y el modelo guarda solo la ultima transicion.",
+    "Las fotos muestran como el agente pasa de avisar al azar a avisar en pocas horas bien elegidas."
+   ],
+   "n_imagenes": 12,
+   "duracion_s": 368.26,
+   "script": "pipeline/fase_07_entrenamiento_coach.py",
+   "corrida": "C20261130_105901_dbe5"
+  },
+  {
+   "numero": 8,
+   "codigo": "F08",
+   "nombre": "Evaluacion y seleccion del coach",
+   "objetivo": "Medir cada algoritmo en personas nunca vistas, compararlo con politicas simples y elegir el modelo con una regla fijada de antemano.",
+   "resumen": "Gana Q-learning: tiene el mayor retorno medio y tambien menos Mas tarde que Expected SARSA (p = 0.497). Supera a las reglas fijas en 11.78 puntos por semana (p = 1.9e-17).",
+   "hallazgos": [
+    "El agente mejora a 70 % de las personas frente a una app de recordatorios fijos.",
+    "La ventaja crece en personas que se cansan rapido de los avisos.",
+    "Q-learning, SARSA y Expected SARSA quedan muy cerca entre si; Dyna-Q queda atras y cuesta mas."
+   ],
+   "n_imagenes": 11,
+   "duracion_s": 7.12,
+   "script": "pipeline/fase_08_evaluacion_coach.py",
+   "corrida": "C20261130_105901_dbe5"
+  },
+  {
+   "numero": 9,
+   "codigo": "F09",
+   "nombre": "Politica aprendida y funcion de valor",
+   "objetivo": "Interpretar la tabla Q: que hace el agente, cuanto valora cada situacion y por que.",
+   "resumen": "La politica de Q-learning se interpreto sobre 18945 estados visitados.",
+   "hallazgos": [
+    "El agente avisa de estudio en las micro ventanas y guarda silencio en las horas de mayor carga.",
+    "La fatiga y el animo aparecen como reglas aprendidas: mas avisos o animo bajo llevan a silencio.",
+    "Coincide con SARSA en 70 % de los estados."
+   ],
+   "n_imagenes": 10,
+   "duracion_s": 1.59,
+   "script": "pipeline/fase_09_politica_y_valor.py",
+   "corrida": "C20261130_105901_dbe5"
+  },
+  {
+   "numero": 10,
+   "codigo": "F10",
+   "nombre": "Robustez, tono y adaptacion en vivo",
+   "objetivo": "Probar hiperparametros, el bandido de tono, la adaptacion a personas nuevas y cambios de rutina.",
+   "resumen": "Mejor combinacion de la grilla: alpha 1.0, gamma 0.5. El bandido aprende el tono preferido y el preentrenamiento da 18.6 puntos extra al inicio.",
+   "hallazgos": [
+    "Gamma 0.97 rinde peor porque las recompensas del coach son cercanas en el tiempo.",
+    "El tono no depende del estado sino de la persona; separarlo en un bandido lo aprende mas rapido.",
+    "El agente aguanta quitar la pasantia sin reentrenar."
+   ],
+   "n_imagenes": 10,
+   "duracion_s": 152.13,
+   "script": "pipeline/fase_10_robustez_y_adaptacion.py",
+   "corrida": "C20261130_105901_dbe5"
+  },
+  {
+   "numero": 11,
+   "codigo": "F11",
+   "nombre": "Agente planificador de la semana",
+   "objetivo": "Entrenar un agente que coloca estudio, gym, quehaceres y repasos en la semana y compararlo con agendas comunes.",
+   "resumen": "Gana Q-learning con retorno 16.86, mejor que la heuristica codiciosa (p = 0.017).",
+   "hallazgos": [
+    "El planificador deja menos tareas sin lugar que las agendas comunes y la mitad de bloques tardios que el azar.",
+    "Ante eventos y examenes la semana se reorganiza sola con repasos antes del examen.",
+    "La ventaja frente a la heuristica en semanas promedio es pequena; la ganancia grande llega con la adaptacion en vivo a una persona concreta."
+   ],
+   "n_imagenes": 10,
+   "duracion_s": 209.3,
+   "script": "pipeline/fase_11_planificador_semanal.py",
+   "corrida": "C20261130_105901_dbe5"
+  },
+  {
+   "numero": 12,
+   "codigo": "F12",
+   "nombre": "Mineria del historial y despliegue",
+   "objetivo": "Aplicar sentimiento, deteccion de anomalias y pronostico al historial diario y empaquetar los modelos para la app.",
+   "resumen": "Sentimiento con exactitud 0.94; Isolation Forest encuentra 100% de los dias atipicos; modelos empaquetados para la app.",
+   "hallazgos": [
+    "El historial usado en esta fase es simulado y asi se indica en cada grafico.",
+    "Repetir la semana anterior es una referencia dificil de superar porque la rutina es muy semanal.",
+    "El registro de modelos guarda huella y corrida para trazar que version usa la app."
+   ],
+   "n_imagenes": 10,
+   "duracion_s": 1.9,
+   "script": "pipeline/fase_12_mineria_y_despliegue.py",
+   "corrida": "C20261130_105901_dbe5"
+  }
+ ]
+}

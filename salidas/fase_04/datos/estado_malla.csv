@@ -1,0 +1,62 @@
+﻿semestre,sigla,nombre,area,estado,profundidad,faltan,desbloquea
+1,INF-111,Programacion I,programacion,aprobada,7,,INF-121 INF-133
+1,INF-112,Fundamentos digitales,general,aprobada,3,,INF-123
+1,INF-113,Programacion web I,programacion,aprobada,7,,INF-122
+1,INF-114,Algebra,matematica,aprobada,8,,INF-124 INF-125
+1,INF-115,Calculo I,matematica,aprobada,5,,INF-126
+1,INF-117,Matematica discreta,matematica,aprobada,8,,INF-124
+2,INF-121,Programacion II,programacion,aprobada,6,,INF-131 INF-132
+2,INF-122,Programacion web II,programacion,aprobada,6,,INF-132 INF-133
+2,INF-123,Electronica general I,general,aprobada,2,,DAT-245
+2,INF-124,Estadistica I,estadistica,aprobada,7,,INF-134 TRA-136
+2,INF-125,Algebra lineal,matematica,aprobada,2,,TRA-136 DAT-245
+2,INF-126,Calculo II,matematica,aprobada,4,,DAT-135
+3,INF-131,Programacion III,programacion,aprobada,2,,DAT-241
+3,INF-132,Base de datos I,datos,aprobada,5,,INF-244
+3,INF-133,Programacion web III,programacion,aprobada,1,,
+3,INF-134,Estadistica II,estadistica,aprobada,6,,INF-243 DAT-246 DAT-262
+3,DAT-135,Calculo III,matematica,en_curso,3,,DAT-242 DAT-262
+3,TRA-136,Metodologia de la investigacion,general,aprobada,1,,
+4,DAT-241,Programacion distribuida y paralela,programacion,aprobada,1,,
+4,DAT-242,Metodos numericos I,matematica,bloqueada,2,DAT-135,DAT-252
+4,INF-243,Investigacion operativa I,general,aprobada,4,,DAT-254
+4,INF-244,Base de datos II,datos,en_curso,4,,DAT-251
+4,DAT-245,Inteligencia artificial,ia,aprobada,1,,
+4,DAT-246,Modelacion estadistica,estadistica,aprobada,5,,DAT-253 DAT-255
+5,DAT-251,Base de datos III,datos,bloqueada,3,INF-244,DAT-261
+5,DAT-252,Metodos numericos II,matematica,bloqueada,1,DAT-242,
+5,DAT-253,Mineria de datos,estadistica,en_curso,3,,DAT-263
+5,DAT-254,Investigacion operativa II,general,aprobada,3,,DAT-263 DAT-371
+5,DAT-255,Aprendizaje automatico,ia,en_curso,4,,DAT-264
+5,TRA-256,Legislacion informatica y etica,general,bloqueada,1,SEM:3,
+6,DAT-261,Procesamiento del lenguaje natural,ia,bloqueada,2,DAT-251,SIS-372
+6,DAT-262,Procesos estocasticos y series de tiempo,estadistica,bloqueada,1,DAT-135,
+6,DAT-263,Analisis de datos,estadistica,bloqueada,2,DAT-253,DAT-382
+6,DAT-264,Aprendizaje profundo,ia,bloqueada,3,DAT-255,DAT-371
+6,INF-266,Taller de tecnico superior,general,bloqueada,1,SEM:5,
+6,ELE-1,Electiva I,general,aprobada,1,SEM:5,
+7,DAT-371,Inteligencia de negocios,ia,bloqueada,2,DAT-264,DAT-381
+7,SIS-372,Computacion en la nube,datos,bloqueada,1,DAT-261,
+7,TRA-374,Practica profesional,general,bloqueada,1,SEM:5,
+7,ELE-2,Electiva II,general,aprobada,1,SEM:5,
+7,ELE-3,Electiva III,general,bloqueada,1,SEM:5,
+8,DAT-381,Macrodatos y analitica de datos,datos,bloqueada,1,DAT-371,
+8,DAT-382,Visualizacion de datos,datos,bloqueada,1,DAT-263,
+8,INF-384,Taller de graduacion I,general,bloqueada,1,SEM:7,
+8,ELE-4,Electiva IV,general,bloqueada,1,SEM:6,
+8,ELE-5,Electiva V,general,bloqueada,1,SEM:6,
+9,INF-391,Taller de graduacion II,general,bloqueada,1,SEM:8,
+E,DAT-311,Calculo IV,matematica,bloqueada,1,SEM:6,
+E,DAT-312,Modelos generativos,ia,aprobada,1,SEM:6,
+E,DAT-313,Comercio electronico y marketing digital,general,bloqueada,1,SEM:6,
+E,INF-314,Ingles tecnico,general,bloqueada,1,SEM:6,
+E,INF-315,Preparacion y evaluacion de proyectos,general,bloqueada,1,SEM:6,
+E,INF-316,Informatica forense,general,bloqueada,1,SEM:6,
+E,INF-317,Internet de las cosas,general,bloqueada,1,SEM:6,
+E,DAT-318,Simulacion de sistemas,general,bloqueada,1,SEM:6,
+E,DAT-319,Programacion de dispositivos moviles I,programacion,bloqueada,1,SEM:6,
+E,INF-320,Auditoria de sistemas,general,bloqueada,1,SEM:6,
+E,DAT-321,Seguridad de la informacion,general,bloqueada,1,SEM:6,
+E,INF-325,Derecho informatico,general,aprobada,1,SEM:6,
+E,INF-336,Vision artificial y manejo de imagenes,ia,bloqueada,1,SEM:6,
+E,INF-337,Emprendimiento e innovacion tecnologica,general,bloqueada,1,SEM:6,

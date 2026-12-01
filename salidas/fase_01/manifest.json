@@ -1,0 +1,150 @@
+{
+ "numero": 1,
+ "codigo": "F01",
+ "nombre": "Perfil, rutina y capacidad semanal",
+ "objetivo": "Traducir la rutina real en datos que el agente pueda usar: bloques fijos, horas libres y metas.",
+ "teoria": "El entorno es todo lo que rodea al agente. Aqui se define su forma: dias, horas, bloques fijos y metas.",
+ "entradas": [
+  "config/perfil_base.json"
+ ],
+ "salidas": [
+  "bloques_fijos.csv",
+  "capacidad_horaria.csv",
+  "balance_semanal.csv"
+ ],
+ "modelos": [
+  "Ninguno, es preparacion del entorno"
+ ],
+ "script": "pipeline/fase_01_perfil_y_rutina.py",
+ "resumen": "La rutina se convirtio en una matriz de capacidad de 7 dias por 18 horas. Con pasantia, de lunes a jueves no hay horas libres completas.",
+ "hallazgos": [
+  "De lunes a jueves hay 4 horas libres completas y 16 horas de micro ventanas.",
+  "El sabado tiene 14 horas libres y concentra la flexibilidad de la semana.",
+  "La meta de 90 minutos diarios de estudio no cabe completa entre semana y exige compensar el fin de semana."
+ ],
+ "imagenes": [
+  {
+   "codigo": "F01-01",
+   "archivo": "F01_01_semana_tipo.png",
+   "titulo": "Semana tipo con pasantia",
+   "explicacion": "Cada barra es un bloque fijo de la rutina. La franja lila al final es la hora de dormir. Las barras delgadas son el ingles virtual, que se escucha en paralelo al trabajo y al camino. De lunes a jueves casi no quedan horas libres completas.",
+   "principal": true
+  },
+  {
+   "codigo": "F01-02",
+   "archivo": "F01_02_horas_por_categoria.png",
+   "titulo": "Horas semanales por categoria",
+   "explicacion": "La universidad, la pasantia y el trabajo suman 56 horas fijas a la semana. Es la carga que el agente no puede mover.",
+   "principal": false
+  },
+  {
+   "codigo": "F01-03",
+   "archivo": "F01_03_capacidad_horaria.png",
+   "titulo": "Matriz de capacidad horaria",
+   "explicacion": "Es la forma en que el agente ve el dia. Solo puede decidir en horas con capacidad 1 o 2. Sin pasantia se abre el mediodia de lunes a jueves.",
+   "principal": true
+  },
+  {
+   "codigo": "F01-04",
+   "archivo": "F01_04_horas_libres_dia.png",
+   "titulo": "Horas libres por dia, con y sin pasantia",
+   "explicacion": "De lunes a jueves con pasantia hay solo 4 horas libres completas en total; el resto son micro ventanas como el transporte y el almuerzo. El fin de semana concentra el tiempo disponible.",
+   "principal": false
+  },
+  {
+   "codigo": "F01-05",
+   "archivo": "F01_05_donut_tiempo.png",
+   "titulo": "Distribucion de las 168 horas semanales",
+   "explicacion": "El sueno y los compromisos fijos ocupan la mayor parte. Lo que queda libre es el espacio en que el planificador debe colocar estudio, gym y quehaceres.",
+   "principal": false
+  },
+  {
+   "codigo": "F01-06",
+   "archivo": "F01_06_viernes_escenarios.png",
+   "titulo": "El viernes con y sin pasantia",
+   "explicacion": "Cuando termina la pasantia, el viernes pasa a jornada completa de trabajo. El agente debe reorganizar la semana con un solo interruptor.",
+   "principal": false
+  },
+  {
+   "codigo": "F01-07",
+   "archivo": "F01_07_ventanas_libres.png",
+   "titulo": "Histograma de ventanas disponibles",
+   "explicacion": "La mayoria de las ventanas dura una hora. Por eso el estudio se divide en bloques de 30 minutos que caben en huecos cortos.",
+   "principal": false
+  },
+  {
+   "codigo": "F01-08",
+   "archivo": "F01_08_carga_diaria.png",
+   "titulo": "Carga diaria de compromisos fijos",
+   "explicacion": "La carga cae fuerte el sabado. Esa diferencia la usa el planificador para compensar el estudio que no cabe entre semana.",
+   "principal": false
+  },
+  {
+   "codigo": "F01-09",
+   "archivo": "F01_09_demanda_vs_oferta.png",
+   "titulo": "Demanda de tareas flexibles frente al tiempo disponible",
+   "explicacion": "La suma de estudio, gym, quehaceres y ocio cabe en la semana solo si se usa bien el fin de semana. Ese es el problema que resuelve el agente planificador.",
+   "principal": false
+  },
+  {
+   "codigo": "F01-10",
+   "archivo": "F01_10_matriz_dia_categoria.png",
+   "titulo": "Matriz de horas por dia y categoria",
+   "explicacion": "Resume la estructura de la semana: la universidad ocupa las mananas de lunes a jueves, la iglesia el domingo y el sabado queda abierto.",
+   "principal": false
+  }
+ ],
+ "metricas": [
+  {
+   "nombre": "bloques_fijos",
+   "valor": 61.0,
+   "unidad": "",
+   "interpretacion": "Cantidad de bloques fijos en una semana con pasantia"
+  },
+  {
+   "nombre": "horas_libres_lunes_jueves",
+   "valor": 4.0,
+   "unidad": "",
+   "interpretacion": "Horas libres completas de lunes a jueves con pasantia"
+  },
+  {
+   "nombre": "horas_libres_semana",
+   "valor": 27.0,
+   "unidad": "",
+   "interpretacion": "Horas libres completas en toda la semana con pasantia"
+  },
+  {
+   "nombre": "demanda_flexible_h",
+   "valor": 23.0,
+   "unidad": "",
+   "interpretacion": "Horas semanales que piden las tareas flexibles"
+  },
+  {
+   "nombre": "oferta_aprox_h",
+   "valor": 39.0,
+   "unidad": "",
+   "interpretacion": "Horas libres mas la mitad de las micro ventanas"
+  }
+ ],
+ "archivos": [
+  {
+   "archivo": "salidas/fase_01/datos/bloques_fijos.csv",
+   "descripcion": "Bloques fijos de la semana con y sin pasantia"
+  },
+  {
+   "archivo": "salidas/fase_01/datos/capacidad_horaria.csv",
+   "descripcion": "Capacidad por hora: 0 ocupada, 1 micro ventana, 2 libre"
+  },
+  {
+   "archivo": "salidas/fase_01/datos/balance_semanal.csv",
+   "descripcion": "Horas libres, micro ventanas y carga por dia"
+  }
+ ],
+ "duracion_s": 1.39,
+ "corrida": "C20261130_105901_dbe5",
+ "fecha": "2026-11-30T11:13:14",
+ "entorno": {
+  "python": "3.13.18",
+  "sistema": "Linux"
+ }
+}
